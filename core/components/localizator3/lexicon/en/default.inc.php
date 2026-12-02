@@ -163,3 +163,7 @@ $_lang['localizator3_seo_description_hint'] = 'Recommended up to 160 characters.
 $_lang['localizator3_seo_keywords_hint'] = 'Comma-separated keywords.';
 
 $_lang['localizator3_cancel'] = 'Cancel';
+
+$_lang['localizator3_duplicate_hint'] = 'Copy the fields of one language into a new translation.';
+$_lang['localizator3_duplicate_target_hint'] = 'Only languages without a translation are listed.';
+$_lang['localizator3_duplicate_note'] = 'Shared TVs are not copied.';

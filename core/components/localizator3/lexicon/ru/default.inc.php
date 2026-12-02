@@ -163,3 +163,7 @@ $_lang['localizator3_seo_description_hint'] = 'Рекомендуется не �
 $_lang['localizator3_seo_keywords_hint'] = 'Ключевые слова через запятую.';
 
 $_lang['localizator3_cancel'] = 'Отмена';
+
+$_lang['localizator3_duplicate_hint'] = 'Поля выбранного языка будут скопированы в новую локализацию.';
+$_lang['localizator3_duplicate_target_hint'] = 'В списке только языки без перевода.';
+$_lang['localizator3_duplicate_note'] = 'Общие TV не копируются, они используются всеми языками.';

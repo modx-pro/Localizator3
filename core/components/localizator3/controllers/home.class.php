@@ -89,6 +89,7 @@ class Localizator3homeManagerController extends modExtraManagerController
     'localizator3_batch_hint', 'localizator3_batch_result',
 'localizator3_seo_title_hint', 'localizator3_seo_description_hint', 'localizator3_seo_keywords_hint',
 'localizator3_cancel',
+'localizator3_duplicate_hint', 'localizator3_duplicate_target_hint', 'localizator3_duplicate_note',
         );
         $lexicon = array();
         foreach ($lexiconKeys as $k) {
