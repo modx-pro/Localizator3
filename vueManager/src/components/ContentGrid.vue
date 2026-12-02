@@ -36,6 +36,16 @@
       {{ sectionDesc }}
     </p>
 
+    <TranslationOverview
+      v-if="formReady"
+      :languages="activeLanguages"
+      :items="items"
+      :fields="overviewFields"
+      :lexicon="lexicon"
+      :selected-key="selectedLocaleKey"
+      @select="requestLocaleChange"
+    />
+
     <div class="loc-toolbar content-grid__locale-bar">
       <div class="content-grid__locale-group">
         <div class="loc-toolbar__field content-grid__locale-select">
@@ -161,6 +171,7 @@ import { computed, toRef, onMounted, watch } from 'vue'
 import { getPrimarySaveSeverity } from '../app/primevueTheme.js'
 import { useContentForm } from '../composables/useContentForm.js'
 import FormFieldRenderer from './shared/FormFieldRenderer.vue'
+import TranslationOverview from './shared/TranslationOverview.vue'
 
 const props = defineProps({
   resourceId: { type: Number, required: true },
@@ -176,6 +187,7 @@ const {
   lexicon,
   loading,
   saving,
+  items,
   selectedLocaleKey,
   activeLanguages,
   formConfigLoading,
@@ -186,6 +198,7 @@ const {
   activeTab,
   localeOptions,
   formReady,
+  overviewFields,
   pendingLocaleKey,
   localeSelectKey,
   requestLocaleChange,

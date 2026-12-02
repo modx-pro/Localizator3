@@ -139,3 +139,7 @@ $_lang['localizator3_unsaved_message'] = 'В текущей локализаци
 $_lang['localizator3_save_and_switch'] = 'Сохранить и переключиться';
 $_lang['localizator3_discard_and_switch'] = 'Не сохранять и переключиться';
 $_lang['localizator3_stay'] = 'Остаться';
+
+$_lang['localizator3_overview_title'] = 'Обзор переводов';
+$_lang['localizator3_overview_filled'] = 'Заполнено';
+$_lang['localizator3_overview_missing'] = 'Нет перевода';

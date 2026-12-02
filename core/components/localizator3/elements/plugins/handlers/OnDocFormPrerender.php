@@ -71,7 +71,7 @@ $lexiconKeys = array(
     'localizator_no_available_languages', 'localizator_no_languages_configured', 'localizator_add_languages_hint',
     'localizator3_vuetools_required',
     'localizator3_unsaved_title', 'localizator3_unsaved_message',
-    'localizator3_save_and_switch', 'localizator3_discard_and_switch', 'localizator3_stay',
+    'localizator3_save_and_switch', 'localizator3_discard_and_switch', 'localizator3_stay', 'localizator3_overview_title', 'localizator3_overview_filled', 'localizator3_overview_missing',
 );
 $lexicon = array();
 foreach ($lexiconKeys as $k) {

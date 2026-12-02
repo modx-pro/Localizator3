@@ -67,6 +67,29 @@ export function useContentForm(options = {}) {
 
   const formReady = computed(() => !!formConfig.value?.formtabs && !!selectedLocaleKey.value)
 
+  const overviewFields = computed(() => {
+    const tabs = []
+    if (formConfig.value?.formtabs?.document) {
+      tabs.push(formConfig.value.formtabs.document)
+    }
+    if (formConfig.value?.formtabs?.tvs?.tabs) {
+      tabs.push(...formConfig.value.formtabs.tvs.tabs)
+    }
+    const result = []
+    for (const tab of tabs) {
+      for (const field of visibleFields(tab)) {
+        if (field.field === 'active') {
+          continue
+        }
+        result.push({
+          key: field.type === 'tv' ? tvFieldName(field) : field.field,
+          label: field.caption || field.field,
+        })
+      }
+    }
+    return result
+  })
+
   const isDirty = computed(() => {
     if (!savedSnapshot.value) {
       return false
@@ -585,6 +608,7 @@ export function useContentForm(options = {}) {
     activeTab,
     localeOptions,
     formReady,
+    overviewFields,
     isDirty,
     pendingLocaleKey,
     localeSelectKey,

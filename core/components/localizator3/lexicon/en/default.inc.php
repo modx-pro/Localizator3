@@ -139,3 +139,7 @@ $_lang['localizator3_unsaved_message'] = 'The current localization has unsaved c
 $_lang['localizator3_save_and_switch'] = 'Save and switch';
 $_lang['localizator3_discard_and_switch'] = 'Discard and switch';
 $_lang['localizator3_stay'] = 'Stay';
+
+$_lang['localizator3_overview_title'] = 'Translation overview';
+$_lang['localizator3_overview_filled'] = 'Filled';
+$_lang['localizator3_overview_missing'] = 'No translation';
