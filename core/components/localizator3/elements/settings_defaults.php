@@ -85,4 +85,19 @@ return [
         'value' => 'pagetitle,longtitle,menutitle,seotitle,keywords,introtext,description,content',
         'area' => 'localizator3_translator',
     ],
+    'seo_title_maxlength' => [
+        'xtype' => 'textfield',
+        'value' => 70,
+        'area' => 'localizator3_main',
+    ],
+    'seo_description_maxlength' => [
+        'xtype' => 'textfield',
+        'value' => 160,
+        'area' => 'localizator3_main',
+    ],
+    'seo_keywords_maxlength' => [
+        'xtype' => 'textfield',
+        'value' => 255,
+        'area' => 'localizator3_main',
+    ],
 ];

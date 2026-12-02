@@ -38,6 +38,7 @@
       :id="inputId"
       :model-value="modelValue"
       :required="field.required"
+      :maxlength="maxlength || undefined"
       @update:model-value="updateValue"
     />
 
@@ -47,8 +48,11 @@
       :model-value="modelValue"
       :required="field.required"
       :rows="rows"
+      :maxlength="maxlength || undefined"
       @update:model-value="updateValue"
     />
+
+    <small v-if="hint" class="loc-form-hint">{{ hint }}</small>
 
     <InputNumber
       v-else-if="field.type === 'number'"
@@ -100,6 +104,14 @@ const props = defineProps({
     type: Number,
     default: 4,
   },
+  maxlength: {
+    type: Number,
+    default: 0,
+  },
+  hint: {
+    type: String,
+    default: '',
+  },
   options: {
     type: Array,
     default: () => [],
@@ -122,3 +134,10 @@ function updateValue(value) {
   emit('update:modelValue', value)
 }
 </script>
+
+<style scoped>
+.loc-form-hint {
+  color: var(--loc-text-muted, #5c656b);
+  font-size: 0.75rem;
+}
+</style>

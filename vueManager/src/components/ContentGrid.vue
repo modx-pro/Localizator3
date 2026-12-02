@@ -197,6 +197,8 @@
                 :field-class="fieldClasses(field)"
                 :model-value="field.type === 'tv' ? form[tvFieldName(field)] : form[field.field]"
                 :rows="field.field === 'content' ? 12 : (field.type === 'richtext' ? 6 : 4)"
+                :maxlength="field.maxlength || 0"
+                :hint="field.hint || ''"
                 @update:model-value="form[field.type === 'tv' ? tvFieldName(field) : field.field] = $event"
               />
             </div>

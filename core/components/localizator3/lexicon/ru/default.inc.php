@@ -157,3 +157,7 @@ $_lang['localizator3_batch_button'] = 'Перевести выбранные';
 $_lang['localizator3_batch_button_short'] = 'Пакетный перевод';
 $_lang['localizator3_batch_hint'] = 'Выберите языки для перевода из языка по умолчанию.';
 $_lang['localizator3_batch_result'] = 'Обработано языков:';
+
+$_lang['localizator3_seo_title_hint'] = 'Рекомендуется не длиннее 70 символов.';
+$_lang['localizator3_seo_description_hint'] = 'Рекомендуется не длиннее 160 символов.';
+$_lang['localizator3_seo_keywords_hint'] = 'Ключевые слова через запятую.';

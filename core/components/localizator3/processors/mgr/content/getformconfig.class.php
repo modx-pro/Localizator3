@@ -279,10 +279,10 @@ class localizatorContentGetFormConfigProcessor extends modProcessor
             'pagetitle' => array('field' => 'pagetitle', 'caption' => $this->modx->lexicon('resource_pagetitle'), 'type' => 'text', 'visible' => true),
             'longtitle' => array('field' => 'longtitle', 'caption' => $this->modx->lexicon('resource_longtitle'), 'type' => 'text', 'visible' => true),
             'menutitle' => array('field' => 'menutitle', 'caption' => $this->modx->lexicon('resource_menutitle'), 'type' => 'text', 'visible' => true),
-            'description' => array('field' => 'description', 'caption' => $this->modx->lexicon('resource_description'), 'type' => 'textarea', 'visible' => true),
+            'description' => array('field' => 'description', 'caption' => $this->modx->lexicon('resource_description'), 'type' => 'textarea', 'visible' => true, 'maxlength' => (int)$this->modx->getOption('localizator3_seo_description_maxlength', null, 160), 'hint' => $this->modx->lexicon('localizator3_seo_description_hint')),
             'introtext' => array('field' => 'introtext', 'caption' => $this->modx->lexicon('introtext'), 'type' => 'textarea', 'visible' => true),
-            'seotitle' => array('field' => 'seotitle', 'caption' => $this->modx->lexicon('localizator_seotitle'), 'type' => 'text', 'visible' => true),
-            'keywords' => array('field' => 'keywords', 'caption' => $this->modx->lexicon('localizator_keywords'), 'type' => 'text', 'visible' => true),
+            'seotitle' => array('field' => 'seotitle', 'caption' => $this->modx->lexicon('localizator_seotitle'), 'type' => 'text', 'visible' => true, 'maxlength' => (int)$this->modx->getOption('localizator3_seo_title_maxlength', null, 70), 'hint' => $this->modx->lexicon('localizator3_seo_title_hint')),
+            'keywords' => array('field' => 'keywords', 'caption' => $this->modx->lexicon('localizator_keywords'), 'type' => 'text', 'visible' => true, 'maxlength' => (int)$this->modx->getOption('localizator3_seo_keywords_maxlength', null, 255), 'hint' => $this->modx->lexicon('localizator3_seo_keywords_hint')),
         );
 
         $isWebLink = $classKey === 'modWebLink' || $classKey === \MODX\Revolution\modWebLink::class;
