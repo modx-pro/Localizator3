@@ -151,3 +151,9 @@ $_lang['localizator3_duplicate_source'] = 'Copy from';
 $_lang['localizator3_duplicate_target'] = 'Copy to';
 $_lang['localizator3_duplicate_button'] = 'Duplicate';
 $_lang['localizator3_duplicate_done'] = 'Localization duplicated.';
+
+$_lang['localizator3_batch_title'] = 'Batch translate';
+$_lang['localizator3_batch_button'] = 'Translate selected';
+$_lang['localizator3_batch_button_short'] = 'Batch translate';
+$_lang['localizator3_batch_hint'] = 'Choose the languages to translate from the default language.';
+$_lang['localizator3_batch_result'] = 'Processed languages:';

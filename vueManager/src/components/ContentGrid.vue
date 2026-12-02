@@ -3,6 +3,18 @@
     <Toast />
     <ConfirmDialog />
 
+    <BatchTranslateDialog
+      :visible="batchDialogVisible"
+      :languages="batchLanguageOptions"
+      :selected-keys="batchSelectedKeys"
+      :result="batchResult"
+      :lexicon="lexicon"
+      :busy="loading"
+      @update:visible="batchDialogVisible = $event"
+      @update:selected-keys="batchSelectedKeys = $event"
+      @run="runBatchTranslate"
+    />
+
     <DuplicateLocaleDialog
       :visible="duplicateDialogVisible"
       :source-key="duplicateSourceKey"
@@ -113,6 +125,14 @@
           @click="translateCurrent"
         />
         <Button
+          :label="lexicon.localizator3_batch_button_short || 'Batch translate'"
+          icon="pi pi-language"
+          severity="secondary"
+          outlined
+          :disabled="!batchLanguageOptions.length || loading || saving"
+          @click="openBatchDialog"
+        />
+        <Button
           :label="lexicon.localizator3_duplicate_button || 'Duplicate'"
           icon="pi pi-copy"
           severity="secondary"
@@ -194,6 +214,7 @@ import { useContentForm } from '../composables/useContentForm.js'
 import FormFieldRenderer from './shared/FormFieldRenderer.vue'
 import TranslationOverview from './shared/TranslationOverview.vue'
 import DuplicateLocaleDialog from './shared/DuplicateLocaleDialog.vue'
+import BatchTranslateDialog from './shared/BatchTranslateDialog.vue'
 
 const props = defineProps({
   resourceId: { type: Number, required: true },
@@ -229,6 +250,12 @@ const {
   duplicateTargetOptions,
   openDuplicateDialog,
   duplicateLocale,
+  batchDialogVisible,
+  batchSelectedKeys,
+  batchLanguageOptions,
+  batchResult,
+  openBatchDialog,
+  runBatchTranslate,
   requestLocaleChange,
   cancelLocaleChange,
   discardLocaleChange,

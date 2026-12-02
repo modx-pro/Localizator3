@@ -42,6 +42,9 @@ export function useContentForm(options = {}) {
   const duplicateDialogVisible = ref(false)
   const duplicateSourceKey = ref('')
   const duplicateTargetKey = ref('')
+  const batchDialogVisible = ref(false)
+  const batchSelectedKeys = ref([])
+  const batchResult = ref(null)
   const isEdit = ref(false)
   const activeTab = ref(null)
   const defaultFromResource = ref(false)
@@ -423,6 +426,37 @@ export function useContentForm(options = {}) {
     selectLocaleKey(value)
   })
 
+  const batchLanguageOptions = computed(() =>
+    activeLanguages.value.filter(lang => lang.key !== formConfig.value?.defaultLanguageKey)
+  )
+
+  function openBatchDialog() {
+    batchSelectedKeys.value = batchLanguageOptions.value.map(lang => lang.key)
+    batchResult.value = null
+    batchDialogVisible.value = true
+  }
+
+  async function runBatchTranslate() {
+    if (!batchSelectedKeys.value.length) {
+      return false
+    }
+    loading.value = true
+    try {
+      const response = await connector.post(actionPath('translate'), {
+        resource_id: resourceId.value,
+        keys: JSON.stringify(batchSelectedKeys.value),
+      })
+      batchResult.value = response?.object || { processed: batchSelectedKeys.value.length }
+      await refreshAll()
+      return true
+    } catch (e) {
+      showError(e.message || String(e))
+      return false
+    } finally {
+      loading.value = false
+    }
+  }
+
   const duplicateTargetOptions = computed(() =>
     activeLanguages.value.filter(lang => !itemsByKey.value[lang.key])
   )
@@ -656,6 +690,12 @@ export function useContentForm(options = {}) {
     duplicateTargetOptions,
     openDuplicateDialog,
     duplicateLocale,
+    batchDialogVisible,
+    batchSelectedKeys,
+    batchLanguageOptions,
+    batchResult,
+    openBatchDialog,
+    runBatchTranslate,
     requestLocaleChange,
     discardLocaleChange,
     saveAndSwitchLocale,

@@ -151,3 +151,9 @@ $_lang['localizator3_duplicate_source'] = 'Скопировать из';
 $_lang['localizator3_duplicate_target'] = 'Скопировать в';
 $_lang['localizator3_duplicate_button'] = 'Дублировать';
 $_lang['localizator3_duplicate_done'] = 'Локализация скопирована.';
+
+$_lang['localizator3_batch_title'] = 'Пакетный перевод';
+$_lang['localizator3_batch_button'] = 'Перевести выбранные';
+$_lang['localizator3_batch_button_short'] = 'Пакетный перевод';
+$_lang['localizator3_batch_hint'] = 'Выберите языки для перевода из языка по умолчанию.';
+$_lang['localizator3_batch_result'] = 'Обработано языков:';
