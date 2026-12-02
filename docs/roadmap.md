@@ -144,7 +144,7 @@ Localizator3 использует модель **«один ресурс — N �
 | F4-01 | hreflang + canonical | ✅ | — | WPML | `getLocalizedCanonical` |
 | F4-02 | Multilingual sitemap | ✅ | — | Polylang | `getLocalizedSitemap` |
 | F4-03 | 404 без локализации | ✅ | — | — | `localizator3_404_if_no_localization` |
-| F4-04 | **Локализованный alias (uri)** | ⬜ | P1 | Polylang | Поле `uri` в `localizator3_content` или override в router |
+| F4-04 | **Локализованный alias (uri)** | ⬜ | P1 | Polylang | Спайк в 1.2.0: текущая модель работает через `base_url`/language key, а не `uri`. Нужны поле в БД, резолвинг, canonical/hreflang/sitemap и switcher — перенесено в 1.3.0 |
 | F4-05 | **Локализованные meta per language** | 🔶 | P1 | Yoast+WPML | seotitle, keywords есть; UI/validation |
 | F4-06 | Hreflang для MS3 категорий | ⬜ | P3 | — | При локализации taxonomy MS3 |
 
@@ -278,7 +278,7 @@ gantt
 | Compact overview переводов | F2-04 |
 | Duplicate с другого языка | F2-06 |
 | Batch translate | F3-04 |
-| Локализованный alias (за feature flag) | F4-04 |
+| ~~Локализованный alias~~ → 1.3.0 (спайк: не укладывается безопасно в релиз) | F4-04 |
 | Локализованные meta: UI и валидация | F4-05 |
 | Rank DnD, host validation | F1-05, F1-06 |
 | PHPUnit processors + Vitest composables | F9-05 |
@@ -287,10 +287,11 @@ gantt
 
 ### 1.3.0 — «Commerce + exchange»
 
-**Epics:** F5, F6, F8
+**Epics:** F4, F5, F6, F8
 
 | Фича | ID |
 |------|-----|
+| Локализованный alias (перенесено из 1.2.0) | F4-04 |
 | msPayment / msDelivery | F5-04 |
 | mFilter POC | F5-05 |
 | XLIFF export/import | F8-01 |
