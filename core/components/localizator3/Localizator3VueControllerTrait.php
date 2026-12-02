@@ -39,6 +39,28 @@ trait Localizator3VueControllerTrait
      */
     public function requireVueTools()
     {
+        $modx = $this->modx ?? ($this->localizator->modx ?? null);
+        $versionFile = MODX_CORE_PATH . 'components/localizator3/model/localizator3/vuetoolsversion.class.php';
+        if ($modx && is_file($versionFile)) {
+            require_once $versionFile;
+            $packageClass = class_exists(\MODX\Revolution\Transport\modTransportPackage::class)
+                ? \MODX\Revolution\Transport\modTransportPackage::class
+                : 'transport.modTransportPackage';
+            $package = $modx->getObject($packageClass, ['package_name' => 'vuetools']);
+            if ($package) {
+                $version = $package->get('version_major') . '.' . $package->get('version_minor') . '.' . $package->get('version_patch');
+                $release = $package->get('release');
+                if ($release) {
+                    $version .= '-' . $release;
+                }
+                if (!localizator3VuetoolsVersion::isSupported($version)) {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        }
+
         $vueTools = $this->getVueTools();
         if (!$vueTools) {
             return false;

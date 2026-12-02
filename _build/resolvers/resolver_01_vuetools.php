@@ -12,6 +12,7 @@
 /** @var modX $modx */
 
 $success = true;
+require_once MODX_CORE_PATH . 'components/localizator3/model/localizator3/vuetoolsversion.class.php';
 $packageName = 'localizator3';
 $vueToolsPackageName = 'vuetools';
 $minVueToolsVersion = '1.1.2-pl';
@@ -46,17 +47,10 @@ if ($package) {
     $modx->log(modX::LOG_LEVEL_INFO, "[{$packageName}] VueTools found: {$vueToolsVersion}");
 }
 
-if ($vueToolsInstalled) {
-    $versionParts = explode('.', $vueToolsVersion);
-    $major = (int)($versionParts[0] ?? 0);
-    $minor = (int)($versionParts[1] ?? 0);
-    $patch = (int)($versionParts[2] ?? 0);
-
-    if ($major < 1 || ($major === 1 && $minor < 1) || ($major === 1 && $minor === 1 && $patch < 2)) {
-        $modx->log(modX::LOG_LEVEL_WARN, "[{$packageName}] VueTools version {$vueToolsVersion} is older than required {$minVueToolsVersion}. Please upgrade VueTools.");
-    } else {
-        $modx->log(modX::LOG_LEVEL_INFO, "[{$packageName}] VueTools version OK (≥ {$minVueToolsVersion})");
-    }
+if ($vueToolsInstalled && localizator3VuetoolsVersion::isSupported($vueToolsVersion)) {
+    $modx->log(modX::LOG_LEVEL_INFO, "[{$packageName}] VueTools version OK (≥ {$minVueToolsVersion})");
+} elseif ($vueToolsInstalled) {
+    $modx->log(modX::LOG_LEVEL_WARN, "[{$packageName}] VueTools version {$vueToolsVersion} is older than required {$minVueToolsVersion}. Please upgrade VueTools.");
 } else {
     $modx->log(modX::LOG_LEVEL_WARN, "[{$packageName}] VueTools not found. Attempting to install from modstore.pro...");
 
@@ -66,6 +60,16 @@ if ($vueToolsInstalled) {
             $level = !empty($response['success']) ? modX::LOG_LEVEL_INFO : modX::LOG_LEVEL_ERROR;
             $modx->log($level, "[{$packageName}] " . $response['message']);
             $vueToolsInstalled = !empty($response['success']);
+            if ($vueToolsInstalled) {
+                $installed = $modx->getObject($packageClass, $criteria);
+                if ($installed) {
+                    $vueToolsVersion = $installed->get('version_major') . '.' . $installed->get('version_minor') . '.' . $installed->get('version_patch');
+                    $release = $installed->get('release');
+                    if ($release) {
+                        $vueToolsVersion .= '-' . $release;
+                    }
+                }
+            }
         }
     } catch (\Throwable $e) {
         $modx->log(modX::LOG_LEVEL_ERROR, "[{$packageName}] Error installing VueTools: " . $e->getMessage());
@@ -77,8 +81,12 @@ if ($modx->lexicon) {
 }
 
 if (!$vueToolsInstalled) {
-    $modx->log(modX::LOG_LEVEL_WARN, "[{$packageName}] VueTools is required but not installed. Vue UI will show warning message.");
-    $modx->log(modX::LOG_LEVEL_WARN, "[{$packageName}] Install manually: https://modstore.pro/packages/utilities/vuetools");
+    $modx->log(modX::LOG_LEVEL_ERROR, "[{$packageName}] VueTools ≥ {$minVueToolsVersion} is required. Install it manually: https://modstore.pro/packages/utilities/vuetools");
+    return false;
+}
+if (!localizator3VuetoolsVersion::isSupported($vueToolsVersion)) {
+    $modx->log(modX::LOG_LEVEL_ERROR, "[{$packageName}] VueTools {$vueToolsVersion} is too old. Upgrade to {$minVueToolsVersion} or newer.");
+    return false;
 }
 
 return $success;
