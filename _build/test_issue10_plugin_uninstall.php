@@ -20,16 +20,6 @@ $modx->initialize('mgr');
 $modx->setLogTarget('ECHO');
 $modx->setLogLevel(modX::LOG_LEVEL_ERROR);
 
-$componentPath = MODX_CORE_PATH . 'components/localizator3/';
-$workspaceUninstall = dirname(__FILE__, 2) . '/core/components/localizator3/uninstall_elements.php';
-$installedUninstall = $componentPath . 'uninstall_elements.php';
-
-if (file_exists($workspaceUninstall)) {
-    copy($workspaceUninstall, $installedUninstall);
-}
-
-require_once $installedUninstall;
-
 $pluginClass = class_exists(\MODX\Revolution\modPlugin::class)
     ? \MODX\Revolution\modPlugin::class
     : 'modPlugin';
@@ -60,6 +50,20 @@ function assertTrue(bool $condition, string $message): void
     }
 
     fail($message);
+}
+
+function runUninstallResolver(modX $modx)
+{
+    $signature = 'localizator3-1.0.9-beta';
+    $packagePath = $modx->getOption('core_path') . 'packages/' . $signature . '/';
+    if (!is_dir($packagePath)) {
+        $packagePath = $modx->getOption('core_path') . 'packages/';
+    }
+
+    $transport = new xPDOTransport($modx, $signature, $packagePath);
+    $options = [xPDOTransport::PACKAGE_ACTION => xPDOTransport::ACTION_UNINSTALL];
+
+    return include dirname(__FILE__) . '/resolvers/resolver_13_uninstall_elements.php';
 }
 
 function getPlugin(modX $modx, string $pluginClass, string $name): ?object
@@ -126,7 +130,7 @@ runTest('Test 3: uninstall helper removes plugin and events', function () use ($
     }
 
     $pluginId = (int)$plugin->get('id');
-    localizator3RemovePlugins($modx);
+    runUninstallResolver($modx);
 
     assertTrue(getPlugin($modx, $pluginClass, $pluginName) === null, 'plugin removed from database');
     assertTrue(countPluginEvents($modx, $eventClass, $pluginId) === 0, 'plugin events removed');

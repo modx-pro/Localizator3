@@ -12,16 +12,32 @@ $modx = $transport->xpdo;
 
 switch ($options[xPDOTransport::PACKAGE_ACTION]) {
     case xPDOTransport::ACTION_UNINSTALL:
-        $componentPath = MODX_CORE_PATH . 'components/localizator3/';
-        $uninstallFile = $componentPath . 'uninstall_elements.php';
+        // The component files are removed before this resolver runs, so the
+        // cleanup cannot be loaded from them and is kept here.
+        $pluginClass = class_exists(\MODX\Revolution\modPlugin::class)
+            ? \MODX\Revolution\modPlugin::class
+            : 'modPlugin';
+        $eventClass = class_exists(\MODX\Revolution\modPluginEvent::class)
+            ? \MODX\Revolution\modPluginEvent::class
+            : 'modPluginEvent';
 
-        if (!file_exists($uninstallFile)) {
-            $modx->log(modX::LOG_LEVEL_ERROR, '[Localizator3] uninstall_elements.php not found at: ' . $uninstallFile);
+        $pluginName = 'localizator3';
+        $plugin = $modx->getObject($pluginClass, ['name' => $pluginName]);
+        if (!$plugin) {
             break;
         }
 
-        require_once $uninstallFile;
-        localizator3RemovePlugins($modx);
+        $pluginId = (int)$plugin->get('id');
+        $events = $modx->getCollection($eventClass, ['pluginid' => $pluginId]);
+        foreach ($events as $event) {
+            $event->remove();
+        }
+
+        if ($plugin->remove()) {
+            $modx->log(modX::LOG_LEVEL_INFO, "[Localizator3] Removed plugin: {$pluginName}");
+        } else {
+            $modx->log(modX::LOG_LEVEL_ERROR, "[Localizator3] Failed to remove plugin: {$pluginName}");
+        }
         break;
 }
 
