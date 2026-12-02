@@ -6,6 +6,10 @@
 import { unref } from 'vue'
 import { useConfirm, useToast } from 'primevue'
 
+// Other Vue apps on the same MODX page may mount their own ConfirmDialog.
+// A group keeps our confirmations away from theirs.
+export const CONFIRM_GROUP = 'localizator3'
+
 export function useConfirmAction(lexicon = {}) {
   const confirm = useConfirm()
   const toast = useToast()
@@ -34,12 +38,16 @@ export function useConfirmAction(lexicon = {}) {
     } = options
 
     confirm.require({
+      group: CONFIRM_GROUP,
       message,
       header,
       icon,
       acceptLabel,
       rejectLabel,
       acceptClass: `p-button-${severity}`,
+      // ConfirmDialog passes these props straight to its Buttons.
+      acceptProps: { size: 'small' },
+      rejectProps: { size: 'small' },
       accept: async () => {
         try {
           if (accept) {

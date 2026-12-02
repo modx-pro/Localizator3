@@ -1,7 +1,14 @@
 <template>
   <div class="languages-grid vueApp">
     <Toast />
-    <ConfirmDialog />
+    <ConfirmDialog
+      group="localizator3"
+      :pt="{
+        root: { class: 'loc-confirm' },
+        pcRejectButton: { class: 'p-button-sm' },
+        pcAcceptButton: { class: 'p-button-sm' },
+      }"
+    />
 
     <header class="languages-grid__intro">
       <h1 class="languages-grid__title">

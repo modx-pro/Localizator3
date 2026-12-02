@@ -3,7 +3,7 @@
     :visible="visible"
     modal
     :header="lexicon.localizator3_batch_title || 'Batch translate'"
-    :style="{ width: '28rem' }"
+    :style="{ width: '30rem' }"
     @update:visible="$emit('update:visible', $event)"
   >
     <p class="loc-batch__hint">

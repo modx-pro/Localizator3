@@ -46,6 +46,7 @@ const postcssPlugins = [
       // must stay unprefixed to reach the overlay in the MODX manager.
       if (/^\.loc-(duplicate|batch)__/.test(selector)) return selector
       if (/^\.loc-unsaved-actions/.test(selector)) return selector
+      if (/^\.loc-confirm/.test(selector)) return selector
       if (selector.startsWith('.vueApp')) return selector
       return prefix + ' ' + selector
     },

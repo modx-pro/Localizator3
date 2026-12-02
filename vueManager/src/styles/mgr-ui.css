@@ -525,3 +525,9 @@
     grid-column: 1;
   }
 }
+
+/* ConfirmDialog is teleported outside .vueApp; keep the selector unprefixed. */
+.loc-confirm.p-dialog {
+  width: 30rem !important;
+  max-width: calc(100vw - 2rem);
+}

@@ -1,7 +1,14 @@
 <template>
   <div class="content-grid vueApp">
     <Toast />
-    <ConfirmDialog />
+    <ConfirmDialog
+      group="localizator3"
+      :pt="{
+        root: { class: 'loc-confirm' },
+        pcRejectButton: { class: 'p-button-sm' },
+        pcAcceptButton: { class: 'p-button-sm' },
+      }"
+    />
 
     <BatchTranslateDialog
       :visible="batchDialogVisible"
@@ -32,7 +39,7 @@
       v-model:visible="unsavedDialogVisible"
       modal
       :header="lexicon.localizator3_unsaved_title || 'Unsaved changes'"
-      :style="{ width: '32rem' }"
+      :style="{ width: '30rem' }"
     >
       <p>{{ lexicon.localizator3_unsaved_message || 'The current localization has unsaved changes.' }}</p>
       <template #footer>
