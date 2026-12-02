@@ -3,6 +3,19 @@
     <Toast />
     <ConfirmDialog />
 
+    <DuplicateLocaleDialog
+      :visible="duplicateDialogVisible"
+      :source-key="duplicateSourceKey"
+      :target-key="duplicateTargetKey"
+      :source-options="localeOptions"
+      :target-options="duplicateTargetOptions"
+      :lexicon="lexicon"
+      @update:visible="duplicateDialogVisible = $event"
+      @update:source-key="duplicateSourceKey = $event"
+      @update:target-key="duplicateTargetKey = $event"
+      @confirm="duplicateLocale"
+    />
+
     <Dialog
       v-model:visible="unsavedDialogVisible"
       modal
@@ -99,6 +112,14 @@
           :disabled="!isEdit || !form.key || saving"
           @click="translateCurrent"
         />
+        <Button
+          :label="lexicon.localizator3_duplicate_button || 'Duplicate'"
+          icon="pi pi-copy"
+          severity="secondary"
+          outlined
+          :disabled="!formReady || saving || !duplicateTargetOptions.length"
+          @click="openDuplicateDialog"
+        />
         <template v-if="isEdit && form.id">
           <Button
             v-if="!form.active"
@@ -172,6 +193,7 @@ import { getPrimarySaveSeverity } from '../app/primevueTheme.js'
 import { useContentForm } from '../composables/useContentForm.js'
 import FormFieldRenderer from './shared/FormFieldRenderer.vue'
 import TranslationOverview from './shared/TranslationOverview.vue'
+import DuplicateLocaleDialog from './shared/DuplicateLocaleDialog.vue'
 
 const props = defineProps({
   resourceId: { type: Number, required: true },
@@ -201,6 +223,12 @@ const {
   overviewFields,
   pendingLocaleKey,
   localeSelectKey,
+  duplicateDialogVisible,
+  duplicateSourceKey,
+  duplicateTargetKey,
+  duplicateTargetOptions,
+  openDuplicateDialog,
+  duplicateLocale,
   requestLocaleChange,
   cancelLocaleChange,
   discardLocaleChange,

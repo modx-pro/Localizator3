@@ -72,6 +72,9 @@ $lexiconKeys = array(
     'localizator3_vuetools_required',
     'localizator3_unsaved_title', 'localizator3_unsaved_message',
     'localizator3_save_and_switch', 'localizator3_discard_and_switch', 'localizator3_stay', 'localizator3_overview_title', 'localizator3_overview_filled', 'localizator3_overview_missing',
+'localizator3_duplicate_title', 'localizator3_duplicate_source', 'localizator3_duplicate_target',
+    'localizator3_duplicate_button', 'localizator3_duplicate_done', 'localizator_content_err_duplicate_params',
+    'localizator_content_err_save',
 );
 $lexicon = array();
 foreach ($lexiconKeys as $k) {

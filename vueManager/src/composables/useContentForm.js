@@ -39,6 +39,9 @@ export function useContentForm(options = {}) {
   const savedSnapshot = ref('')
   const pendingLocaleKey = ref('')
   const localeSelectKey = ref(0)
+  const duplicateDialogVisible = ref(false)
+  const duplicateSourceKey = ref('')
+  const duplicateTargetKey = ref('')
   const isEdit = ref(false)
   const activeTab = ref(null)
   const defaultFromResource = ref(false)
@@ -420,6 +423,41 @@ export function useContentForm(options = {}) {
     selectLocaleKey(value)
   })
 
+  const duplicateTargetOptions = computed(() =>
+    activeLanguages.value.filter(lang => !itemsByKey.value[lang.key])
+  )
+
+  function openDuplicateDialog() {
+    duplicateSourceKey.value = selectedLocaleKey.value
+      || items.value[0]?.key
+      || activeLanguages.value[0]?.key
+      || ''
+    duplicateTargetKey.value = duplicateTargetOptions.value[0]?.value
+      || duplicateTargetOptions.value[0]?.key
+      || ''
+    duplicateDialogVisible.value = true
+  }
+
+  async function duplicateLocale() {
+    if (!duplicateSourceKey.value || !duplicateTargetKey.value) {
+      return false
+    }
+    try {
+      await connector.post('mgr/content/duplicate', {
+        resource_id: resourceId.value,
+        source_key: duplicateSourceKey.value,
+        key: duplicateTargetKey.value,
+      })
+      showSuccess(t('localizator3_duplicate_done', 'Localization duplicated.'))
+      duplicateDialogVisible.value = false
+      await refreshAll()
+      return true
+    } catch (e) {
+      showError(e.message || String(e))
+      return false
+    }
+  }
+
   function requestLocaleChange(key) {
     if (!key || key === selectedLocaleKey.value) {
       return
@@ -612,6 +650,12 @@ export function useContentForm(options = {}) {
     isDirty,
     pendingLocaleKey,
     localeSelectKey,
+    duplicateDialogVisible,
+    duplicateSourceKey,
+    duplicateTargetKey,
+    duplicateTargetOptions,
+    openDuplicateDialog,
+    duplicateLocale,
     requestLocaleChange,
     discardLocaleChange,
     saveAndSwitchLocale,

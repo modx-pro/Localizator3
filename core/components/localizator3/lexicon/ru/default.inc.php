@@ -143,3 +143,11 @@ $_lang['localizator3_stay'] = 'Остаться';
 $_lang['localizator3_overview_title'] = 'Обзор переводов';
 $_lang['localizator3_overview_filled'] = 'Заполнено';
 $_lang['localizator3_overview_missing'] = 'Нет перевода';
+
+$_lang['localizator_content_err_duplicate_params'] = 'Выберите язык источника и другой язык назначения.';
+$_lang['localizator_content_err_save'] = 'Не удалось сохранить локализацию.';
+$_lang['localizator3_duplicate_title'] = 'Дублирование локализации';
+$_lang['localizator3_duplicate_source'] = 'Скопировать из';
+$_lang['localizator3_duplicate_target'] = 'Скопировать в';
+$_lang['localizator3_duplicate_button'] = 'Дублировать';
+$_lang['localizator3_duplicate_done'] = 'Локализация скопирована.';
