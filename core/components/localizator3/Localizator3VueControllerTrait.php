@@ -46,7 +46,7 @@ trait Localizator3VueControllerTrait
             $packageClass = class_exists(\MODX\Revolution\Transport\modTransportPackage::class)
                 ? \MODX\Revolution\Transport\modTransportPackage::class
                 : 'transport.modTransportPackage';
-            $package = $modx->getObject($packageClass, ['package_name' => 'vuetools']);
+            $package = $modx->getObject($packageClass, ['signature:LIKE' => 'vuetools-%']);
             if ($package) {
                 $version = $package->get('version_major') . '.' . $package->get('version_minor') . '.' . $package->get('version_patch');
                 $release = $package->get('release');

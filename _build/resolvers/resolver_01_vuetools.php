@@ -34,7 +34,7 @@ $modx->log(modX::LOG_LEVEL_INFO, "[{$packageName}] Checking VueTools dependency.
 $vueToolsInstalled = false;
 $vueToolsVersion = null;
 
-$criteria = ['package_name' => $vueToolsPackageName];
+$criteria = ['signature:LIKE' => $vueToolsPackageName . '-%'];
 $package = $modx->getObject($packageClass, $criteria);
 
 if ($package) {
