@@ -1,7 +1,7 @@
 /**
  * useContentForm — locale form state for ContentGrid (resource Localization tab).
  */
-import { ref, computed, watch, toValue } from 'vue'
+import { ref, computed, watch, toValue, onMounted, onBeforeUnmount } from 'vue'
 import { useConnector } from './useConnector.js'
 import { useLexicon } from './useLexicon.js'
 import { useConfirmAction } from './useConfirmAction.js'
@@ -36,6 +36,9 @@ export function useContentForm(options = {}) {
   const formConfigError = ref(null)
   const form = ref({})
   const formEl = ref(null)
+  const savedSnapshot = ref('')
+  const pendingLocaleKey = ref('')
+  const localeSelectKey = ref(0)
   const isEdit = ref(false)
   const activeTab = ref(null)
   const defaultFromResource = ref(false)
@@ -63,6 +66,13 @@ export function useContentForm(options = {}) {
   })
 
   const formReady = computed(() => !!formConfig.value?.formtabs && !!selectedLocaleKey.value)
+
+  const isDirty = computed(() => {
+    if (!savedSnapshot.value) {
+      return false
+    }
+    return currentFormSnapshot() !== savedSnapshot.value
+  })
 
   const sectionDesc = computed(() => {
     const lx = lexicon.value
@@ -231,6 +241,22 @@ export function useContentForm(options = {}) {
     return result
   }
 
+  function currentFormSnapshot() {
+    const payload = collectRenderedTvValues({ ...form.value })
+    const richAreas = formEl.value?.querySelectorAll?.('textarea.modx-richtext[name]') || []
+    for (const area of richAreas) {
+      const key = area.getAttribute('name')
+      if (key && !key.startsWith('tvlocalizator_')) {
+        payload[key] = area.value
+      }
+    }
+    return JSON.stringify(payload)
+  }
+
+  function markFormSaved() {
+    savedSnapshot.value = currentFormSnapshot()
+  }
+
   function applyFormConfigObject(object, includeRecord = false) {
     formConfig.value = {
       formtabs: object.formtabs,
@@ -247,6 +273,7 @@ export function useContentForm(options = {}) {
       form.value = normalizeTvRecord({ ...object.record, resource_id: resourceId.value })
       isEdit.value = true
       selectedLocaleKey.value = object.record.key || selectedLocaleKey.value
+      markFormSaved()
     }
   }
 
@@ -311,6 +338,7 @@ export function useContentForm(options = {}) {
       form.value[tvFieldName(field)] = emptyTvValue(field)
     }
     isEdit.value = false
+    markFormSaved()
   }
 
   async function enterCreateModeForKey(key) {
@@ -369,6 +397,57 @@ export function useContentForm(options = {}) {
     selectLocaleKey(value)
   })
 
+  function requestLocaleChange(key) {
+    if (!key || key === selectedLocaleKey.value) {
+      return
+    }
+    if (isDirty.value) {
+      // Leave the select on the current language until the visitor answers.
+      pendingLocaleKey.value = key
+      localeSelectKey.value += 1
+      return
+    }
+    selectLocaleKey(key)
+  }
+
+  async function discardLocaleChange() {
+    const key = pendingLocaleKey.value
+    pendingLocaleKey.value = ''
+    markFormSaved()
+    if (key) {
+      await selectLocaleKey(key)
+    }
+  }
+
+  async function saveAndSwitchLocale() {
+    const key = pendingLocaleKey.value
+    pendingLocaleKey.value = ''
+    const saved = await submitForm()
+    if (saved && key) {
+      await selectLocaleKey(key)
+    }
+  }
+
+  function cancelLocaleChange() {
+    pendingLocaleKey.value = ''
+  }
+
+  function handleBeforeUnload(event) {
+    if (!isDirty.value) {
+      return
+    }
+    event.preventDefault()
+    event.returnValue = ''
+  }
+
+  onMounted(() => {
+    window.addEventListener('beforeunload', handleBeforeUnload)
+  })
+
+  onBeforeUnmount(() => {
+    window.removeEventListener('beforeunload', handleBeforeUnload)
+  })
+
   async function refreshAll() {
     const currentKey = selectedLocaleKey.value || form.value.key
     await loadAllItems()
@@ -383,6 +462,8 @@ export function useContentForm(options = {}) {
     }
     selectedLocaleKey.value = ''
     form.value = {}
+    savedSnapshot.value = ''
+    pendingLocaleKey.value = ''
     isEdit.value = false
   }
 
@@ -391,7 +472,7 @@ export function useContentForm(options = {}) {
       form.value.key = selectedLocaleKey.value
     }
     if (!form.value.key) {
-      return
+      return false
     }
     saving.value = true
     const action = isEdit.value ? actionPath('update') : actionPath('create')
@@ -420,8 +501,10 @@ export function useContentForm(options = {}) {
       } else {
         await refreshAll()
       }
+      return true
     } catch (e) {
       showError(e.message || String(e))
+      return false
     } finally {
       saving.value = false
     }
@@ -502,6 +585,13 @@ export function useContentForm(options = {}) {
     activeTab,
     localeOptions,
     formReady,
+    isDirty,
+    pendingLocaleKey,
+    localeSelectKey,
+    requestLocaleChange,
+    discardLocaleChange,
+    saveAndSwitchLocale,
+    cancelLocaleChange,
     sectionDesc,
     emptyLanguagesMessage,
     visibleTabs,

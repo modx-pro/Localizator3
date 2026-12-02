@@ -3,6 +3,35 @@
     <Toast />
     <ConfirmDialog />
 
+    <Dialog
+      v-model:visible="unsavedDialogVisible"
+      modal
+      :header="lexicon.localizator3_unsaved_title || 'Unsaved changes'"
+      :style="{ width: '32rem' }"
+    >
+      <p>{{ lexicon.localizator3_unsaved_message || 'The current localization has unsaved changes.' }}</p>
+      <template #footer>
+        <div class="loc-unsaved-actions">
+          <Button
+            :label="lexicon.localizator3_stay || 'Stay'"
+            severity="secondary"
+            text
+            @click="cancelLocaleChange"
+          />
+          <Button
+            :label="lexicon.localizator3_discard_and_switch || 'Discard and switch'"
+            severity="danger"
+            outlined
+            @click="discardLocaleChange"
+          />
+          <Button
+            :label="lexicon.localizator3_save_and_switch || 'Save and switch'"
+            @click="saveAndSwitchLocale"
+          />
+        </div>
+      </template>
+    </Dialog>
+
     <p class="loc-section-bar">
       {{ sectionDesc }}
     </p>
@@ -15,7 +44,9 @@
           </label>
           <Select
             id="content-locale"
-            v-model="selectedLocaleKey"
+            :key="`${selectedLocaleKey}-${localeSelectKey}`"
+            :model-value="selectedLocaleKey"
+            @update:model-value="requestLocaleChange"
             :options="localeOptions"
             option-label="label"
             option-value="value"
@@ -126,7 +157,7 @@
 </template>
 
 <script setup>
-import { toRef, onMounted, watch } from 'vue'
+import { computed, toRef, onMounted, watch } from 'vue'
 import { getPrimarySaveSeverity } from '../app/primevueTheme.js'
 import { useContentForm } from '../composables/useContentForm.js'
 import FormFieldRenderer from './shared/FormFieldRenderer.vue'
@@ -139,6 +170,7 @@ const props = defineProps({
 })
 
 const saveSeverity = getPrimarySaveSeverity()
+const unsavedDialogVisible = computed(() => !!pendingLocaleKey.value)
 
 const {
   lexicon,
@@ -154,6 +186,12 @@ const {
   activeTab,
   localeOptions,
   formReady,
+  pendingLocaleKey,
+  localeSelectKey,
+  requestLocaleChange,
+  cancelLocaleChange,
+  discardLocaleChange,
+  saveAndSwitchLocale,
   sectionDesc,
   emptyLanguagesMessage,
   visibleTabs,
@@ -184,6 +222,13 @@ watch(() => props.resourceId, () => {
 </script>
 
 <style scoped>
+.loc-unsaved-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .content-grid {
   width: 100%;
   max-width: 100%;

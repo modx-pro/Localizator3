@@ -21,6 +21,7 @@ import {
   TabPanels,
   TabPanel,
   Checkbox,
+  Dialog,
 } from 'primevue'
 
 import ContentGrid from '../components/ContentGrid.vue'
@@ -39,6 +40,7 @@ const components = {
   TabPanels,
   TabPanel,
   Checkbox,
+  Dialog,
 }
 
 function mountContentApp(container) {

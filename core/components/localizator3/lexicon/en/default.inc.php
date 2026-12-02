@@ -133,3 +133,9 @@ $_lang['localizator_snippet_getlocalizedsitemap_desc'] = 'Sitemap including loca
 $_lang['localizator_snippet_getlocalizedfield_desc'] = 'Localized resource field.';
 $_lang['localizator_snippet_getcurrentlanguage_desc'] = 'Current language: key, cultureKey, name or http_host.';
 $_lang['localizator3_plugin_desc'] = 'Localizes resources, TVs and MiniShop3 options.';
+
+$_lang['localizator3_unsaved_title'] = 'Unsaved changes';
+$_lang['localizator3_unsaved_message'] = 'The current localization has unsaved changes. What do you want to do?';
+$_lang['localizator3_save_and_switch'] = 'Save and switch';
+$_lang['localizator3_discard_and_switch'] = 'Discard and switch';
+$_lang['localizator3_stay'] = 'Stay';

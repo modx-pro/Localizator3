@@ -133,3 +133,9 @@ $_lang['localizator_snippet_getlocalizedsitemap_desc'] = 'Карта сайта 
 $_lang['localizator_snippet_getlocalizedfield_desc'] = 'Локализованное поле ресурса.';
 $_lang['localizator_snippet_getcurrentlanguage_desc'] = 'Текущий язык: key, cultureKey, name или http_host.';
 $_lang['localizator3_plugin_desc'] = 'Локализация ресурсов, TV и опций MiniShop3.';
+
+$_lang['localizator3_unsaved_title'] = 'Несохранённые изменения';
+$_lang['localizator3_unsaved_message'] = 'В текущей локализации есть несохранённые изменения. Что сделать?';
+$_lang['localizator3_save_and_switch'] = 'Сохранить и переключиться';
+$_lang['localizator3_discard_and_switch'] = 'Не сохранять и переключиться';
+$_lang['localizator3_stay'] = 'Остаться';

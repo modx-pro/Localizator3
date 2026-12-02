@@ -80,6 +80,8 @@ class Localizator3homeManagerController extends modExtraManagerController
             'localizator_cancel', 'localizator_success', 'localizator_error', 'localizator_save',
             'localizator_language_updated', 'localizator_language_created', 'localizator_deleted',
             'localizator_enabled', 'localizator_disabled', 'localizator3_vuetools_required',
+            'localizator3_unsaved_title', 'localizator3_unsaved_message',
+            'localizator3_save_and_switch', 'localizator3_discard_and_switch', 'localizator3_stay',
         );
         $lexicon = array();
         foreach ($lexiconKeys as $k) {
