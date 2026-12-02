@@ -11,7 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [1.1.9-beta] - 2026-12-02
 
 ### Fixed
-- Fields in the manager's resource form, including the template variables tab, are no longer taller than normal. `main.css` set `box-sizing: content-box` on every element of the manager, which overrode the `border-box` MODX sets on its form fields. The rule is removed; the Localizator3 interface keeps its own `border-box`.
+- Template variable fields in the manager's resource form are 32px high again, as in MODX. `main.css` set `box-sizing: content-box` on the whole manager, which made them taller. The reset now stays as it was for the rest of the manager, and TV fields get `border-box` back.
 
 ## [1.1.8-beta] - 2026-11-27
 
