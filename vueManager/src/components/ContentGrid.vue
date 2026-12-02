@@ -38,18 +38,21 @@
       <template #footer>
         <div class="loc-unsaved-actions">
           <Button
+            size="small"
             :label="lexicon.localizator3_stay || 'Stay'"
             severity="secondary"
             text
             @click="cancelLocaleChange"
           />
           <Button
+            size="small"
             :label="lexicon.localizator3_discard_and_switch || 'Discard and switch'"
             severity="danger"
             outlined
             @click="discardLocaleChange"
           />
           <Button
+            size="small"
             :label="lexicon.localizator3_save_and_switch || 'Save and switch'"
             @click="saveAndSwitchLocale"
           />
@@ -226,7 +229,14 @@ const props = defineProps({
 })
 
 const saveSeverity = getPrimarySaveSeverity()
-const unsavedDialogVisible = computed(() => !!pendingLocaleKey.value)
+const unsavedDialogVisible = computed({
+  get: () => !!pendingLocaleKey.value,
+  set: visible => {
+    if (!visible) {
+      cancelLocaleChange()
+    }
+  },
+})
 
 const {
   lexicon,

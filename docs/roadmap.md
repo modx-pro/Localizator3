@@ -108,11 +108,11 @@ Localizator3 использует модель **«один ресурс — N �
 | F2-01 | Inline-форма на вкладке ресурса | ✅ | — | Drupal Translate tab | Dropdown `activeLanguages`, табы Document/TV |
 | F2-02 | Save / enable / delete локализации | ✅ | — | — | Toolbar ContentGrid |
 | F2-03 | Кастомизация полей (`OnBuildLocalizationTabs`) | ✅ | — | Drupal | visible, rank, events |
-| F2-04 | **Compact overview переводов** | ⬜ | P1 | WPML TM | Таблица: язык · active · % заполненности · дата |
+| F2-04 | **Compact overview переводов** | ✅ | P1 | WPML TM | Таблица: язык · active · % заполненности |
 | F2-05 | Rich text (MODX RTE) | ✅ | — | Babel native | content и richtext-TV через `MODx.loadRTE` / Ace (`TvRenderedInput`) |
-| F2-06 | **Duplicate localization** | ⬜ | P1 | Polylang | «Скопировать с языка X» (SimpleCopy+) |
+| F2-06 | **Duplicate localization** | ✅ | P1 | Polylang | «Скопировать с языка X»; новый target, TV без флага не копируются |
 | F2-07 | **Sync shared TV/fields** | ⬜ | P2 | Babel TV sync | Поля «одинаковые для всех языков» |
-| F2-08 | Unsaved changes warning | ⬜ | P2 | WPML | При смене языка в dropdown; входит в 1.2.0 |
+| F2-08 | Unsaved changes warning | ✅ | P2 | WPML | Сохранить/не сохранить/остаться при смене языка и уходе со страницы |
 | F2-09 | Фильтр TV на вкладке (`localizator3_enabled`) | ✅ | — | — | Чекбокс на форме TV; список в getformconfig |
 | F2-10 | Vue composables + декомпозиция | ✅ | — | — | composables в grids; ContentGrid ≤400 через `useContentForm` |
 | F2-11 | Native default language | ✅ | — | Polylang/Lingua | `localizator3_default_from_resource` |
@@ -128,7 +128,7 @@ Localizator3 использует модель **«один ресурс — N �
 | F3-01 | Автоперевод одной локали | ✅ | — | WPML MT | Yandex, Google, DeepL, LibreTranslate, MyMemory |
 | F3-02 | Настройки «только пустые» / «перезаписать» | ✅ | — | WPML | `translate_translated*` settings |
 | F3-03 | CLI mass translate | ✅ | — | WPML CLI | `translate_resources.php` |
-| F3-04 | **Batch translate (N языков)** | ⬜ | P1 | WPML | Выбор языков → очередь |
+| F3-04 | **Batch translate (N языков)** | ✅ | P1 | WPML | Выбор языков → существующий mgr/content/translate с keys |
 | F3-05 | **Translation queue + progress** | ⬜ | P2 | TMGMT | Фоновые jobs, resume, % в UI |
 | F3-06 | **Translation memory** | ⬜ | P3 | WPML | Кэш сегментов text→translation |
 | F3-07 | **Human review flag** | ⬜ | P3 | Drupal TMGMT | draft / needs_review / approved |
@@ -145,7 +145,7 @@ Localizator3 использует модель **«один ресурс — N �
 | F4-02 | Multilingual sitemap | ✅ | — | Polylang | `getLocalizedSitemap` |
 | F4-03 | 404 без локализации | ✅ | — | — | `localizator3_404_if_no_localization` |
 | F4-04 | **Локализованный alias (uri)** | ⬜ | P1 | Polylang | Спайк в 1.2.0: текущая модель работает через `base_url`/language key, а не `uri`. Нужны поле в БД, резолвинг, canonical/hreflang/sitemap и switcher — перенесено в 1.3.0 |
-| F4-05 | **Локализованные meta per language** | 🔶 | P1 | Yoast+WPML | seotitle, keywords есть; UI/validation |
+| F4-05 | **Локализованные meta per language** | ✅ | P1 | Yoast+WPML | Подсказки и лимиты длины в UI, настройки lengths |
 | F4-06 | Hreflang для MS3 категорий | ⬜ | P3 | — | При локализации taxonomy MS3 |
 
 ---
@@ -203,7 +203,7 @@ Localizator3 использует модель **«один ресурс — N �
 | F9-01 | VueTools Import Map + lean bundles | ✅ | — | — | ~14–21 KB entries |
 | F9-02 | События OnBuild*, OnSave*, OnRemove*, OnToggle* | ✅ | — | Drupal hooks | [customization.md](./customization.md), [api.md](./api.md) |
 | F9-03 | REST-like processors mgr/* | ✅ | — | — | api.md |
-| F9-04 | VueTools ≥1.1.2 hard check | 🔶 | P1 | — | Resolver warn + install attempt; в 1.2.0 — понятная ошибка вместо сломанного UI |
+| F9-04 | VueTools ≥1.1.2 hard check | ✅ | P1 | — | Resolver блокирует установку; UI показывает понятную ошибку |
 | F9-05 | PHPUnit processors + Vitest composables | ⬜ | P2 | — | Есть тесты переводчиков; processors/composables — нет |
 | F9-06 | TypeScript vueManager | ⬜ | P3 | — | Поэтапная миграция |
 | F9-07 | OpenAPI / docs api для mgr/* | ⬜ | P3 | — | Postman collection |
@@ -217,7 +217,7 @@ Localizator3 использует модель **«один ресурс — N �
 |----|--------|--------|---|----------------|
 | F10-01 | Подключить composables в grids | ✅ | — | F2-10 |
 | F10-02 | Удалить неиспользуемые *FormDialog.vue | ✅ | — | F2-10 |
-| F10-03 | FormFieldRenderer для полей Document | 🔶 | P0 | F2-12 | В 1.2.0: richtext/TV, подписи, hidden, классы |
+| F10-03 | FormFieldRenderer для полей Document | ✅ | P0 | F2-12 | Richtext/TV, подписи, hidden, классы, подсказки SEO |
 | F10-04 | ContentGrid / LanguagesGrid < 400 строк | ✅ | — | F2-10 |
 | F10-05 | Единый error/toast слой | ✅ | — | F3-* |
 | F10-06 | Manager chrome / mgr-ui.css | ✅ | — | F9-08 |
@@ -266,7 +266,7 @@ gantt
 
 ---
 
-### 1.2.0-beta — «Manager UX + SEO slugs» (план)
+### 1.2.0-beta — «Manager UX + SEO slugs» (выпущен 2026-12-02)
 
 **Epics:** F1, F2, F3, F4, F9, F10
 
@@ -321,7 +321,7 @@ F1-08 · F3-07 · F3-08 · F4-06 · F5-06 · F7-03 … F7-05 · F8-03 · F9-06 �
 
 ---
 
-## Текущее состояние (1.1.9-beta, 2026-12-02)
+## Текущее состояние (1.2.0-beta, 2026-12-02)
 
 | Область | Статус |
 |---------|--------|
@@ -340,6 +340,10 @@ F1-08 · F3-07 · F3-08 · F4-06 · F5-06 · F7-03 … F7-05 · F8-03 · F9-06 �
 | Размер ContentGrid / LanguagesGrid | ✅ ≤400 строк (gate) |
 | Uninstall resolver (1.1.9) | ✅ без `uninstall_elements.php` |
 | Manager layout (1.1.9) | ✅ TV-поля 32px, остальные вкладки без изменений |
+| FormFieldRenderer + SEO hints (1.2.0) | ✅ единый рендер полей и лимиты длин |
+| Translation overview + duplicate + batch (1.2.0) | ✅ обзор, копирование и пакетный перевод |
+| Unsaved changes warning (1.2.0) | ✅ диалог при смене языка и уходе со страницы |
+| VueTools hard check (1.2.0) | ✅ установка блокируется при старой версии |
 
 ---
 

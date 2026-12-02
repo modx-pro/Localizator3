@@ -35,6 +35,7 @@ describe('FormFieldRenderer', () => {
 
     expect(wrapper.find('input.input-text').exists()).toBe(true)
     expect(wrapper.find('label').text()).toContain('Title')
+    expect(wrapper.find('.loc-form-unsupported').exists()).toBe(false)
     expect(wrapper.find('.loc-form-label__required').exists()).toBe(true)
   })
 

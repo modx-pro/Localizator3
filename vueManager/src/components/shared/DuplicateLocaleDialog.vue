@@ -31,12 +31,14 @@
     <template #footer>
       <div class="loc-duplicate-actions">
         <Button
-          :label="lexicon.localizator3_stay || 'Cancel'"
+          size="small"
+          :label="lexicon.localizator3_cancel || 'Cancel'"
           severity="secondary"
           text
           @click="$emit('update:visible', false)"
         />
         <Button
+          size="small"
           :label="lexicon.localizator3_duplicate_button || 'Duplicate'"
           :disabled="!sourceKey || !targetKey"
           @click="$emit('confirm')"

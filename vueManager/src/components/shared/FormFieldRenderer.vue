@@ -52,8 +52,6 @@
       @update:model-value="updateValue"
     />
 
-    <small v-if="hint" class="loc-form-hint">{{ hint }}</small>
-
     <InputNumber
       v-else-if="field.type === 'number'"
       :input-id="inputId"
@@ -78,6 +76,8 @@
     <div v-else class="loc-form-unsupported">
       Unsupported field type: {{ field.type }}
     </div>
+
+    <small v-show="hint" class="loc-form-hint">{{ hint }}</small>
   </div>
 </template>
 

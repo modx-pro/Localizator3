@@ -31,7 +31,7 @@ if (!defined('MODX_CORE_PATH')) {
 return [
     'name' => 'Localizator3',
     'name_lower' => 'localizator3',
-    'version' => '1.1.9',
+    'version' => '1.2.0',
     'release' => 'beta',
     'install' => true,
     'update' => [

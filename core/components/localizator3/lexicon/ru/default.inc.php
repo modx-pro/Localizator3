@@ -161,3 +161,5 @@ $_lang['localizator3_batch_result'] = 'Обработано языков:';
 $_lang['localizator3_seo_title_hint'] = 'Рекомендуется не длиннее 70 символов.';
 $_lang['localizator3_seo_description_hint'] = 'Рекомендуется не длиннее 160 символов.';
 $_lang['localizator3_seo_keywords_hint'] = 'Ключевые слова через запятую.';
+
+$_lang['localizator3_cancel'] = 'Отмена';

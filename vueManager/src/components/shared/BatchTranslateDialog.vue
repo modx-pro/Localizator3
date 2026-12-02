@@ -31,12 +31,14 @@
     <template #footer>
       <div class="loc-batch__actions">
         <Button
-          :label="lexicon.localizator3_stay || 'Close'"
+          size="small"
+          :label="lexicon.localizator3_cancel || 'Close'"
           severity="secondary"
           text
           @click="$emit('update:visible', false)"
         />
         <Button
+          size="small"
           :label="lexicon.localizator3_batch_button || 'Translate selected'"
           icon="pi pi-language"
           :disabled="!selectedKeys.length || busy"

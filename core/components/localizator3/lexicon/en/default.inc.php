@@ -161,3 +161,5 @@ $_lang['localizator3_batch_result'] = 'Processed languages:';
 $_lang['localizator3_seo_title_hint'] = 'Recommended up to 70 characters.';
 $_lang['localizator3_seo_description_hint'] = 'Recommended up to 160 characters.';
 $_lang['localizator3_seo_keywords_hint'] = 'Comma-separated keywords.';
+
+$_lang['localizator3_cancel'] = 'Cancel';
