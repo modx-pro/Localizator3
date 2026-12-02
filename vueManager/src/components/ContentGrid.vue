@@ -119,9 +119,11 @@
       </div>
       <div class="loc-toolbar__actions content-grid__actions">
         <Button
-          :label="lexicon.localizator_save || 'Save'"
+          size="small"
           icon="pi pi-check"
           :severity="saveSeverity"
+          :aria-label="lexicon.localizator_save || 'Save'"
+          :title="lexicon.localizator_save || 'Save'"
           :loading="saving"
           :disabled="!formReady || saving || (!isEdit && !selectedLocaleKey)"
           @click="submitForm"
@@ -143,10 +145,12 @@
           @click="openBatchDialog"
         />
         <Button
-          :label="lexicon.localizator3_duplicate_button || 'Duplicate'"
+          size="small"
           icon="pi pi-copy"
           severity="secondary"
           outlined
+          :aria-label="lexicon.localizator3_duplicate_button || 'Duplicate'"
+          :title="lexicon.localizator3_duplicate_button || 'Duplicate'"
           :disabled="!formReady || saving || !duplicateTargetOptions.length"
           @click="openDuplicateDialog"
         />
@@ -155,20 +159,20 @@
             v-if="!isActiveFlag(form.active)"
             size="small"
             icon="pi pi-check-circle"
-            :label="lexicon.localizator_item_enable || 'Enable'"
             severity="success"
             outlined
-            :title="lexicon.localizator_item_enable"
+            :aria-label="lexicon.localizator_item_enable || 'Enable'"
+            :title="lexicon.localizator_item_enable || 'Enable'"
             @click="toggleActive(true)"
           />
           <Button
             v-else
             size="small"
             icon="pi pi-power-off"
-            :label="lexicon.localizator_item_disable || 'Disable'"
             severity="secondary"
             outlined
-            :title="lexicon.localizator_item_disable"
+            :aria-label="lexicon.localizator_item_disable || 'Disable'"
+            :title="lexicon.localizator_item_disable || 'Disable'"
             @click="toggleActive(false)"
           />
           <Button
