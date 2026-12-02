@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.1.9-beta] - 2026-12-02
+
+### Fixed
+- Fields in the manager's resource form, including the template variables tab, are no longer taller than normal. `main.css` set `box-sizing: content-box` on every element of the manager, which overrode the `border-box` MODX sets on its form fields. The rule is removed; the Localizator3 interface keeps its own `border-box`.
+
 ## [1.1.8-beta] - 2026-11-27
 
 ### Added

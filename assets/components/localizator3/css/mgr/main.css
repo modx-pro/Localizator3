@@ -1,11 +1,3 @@
-/* Откат глобального box-sizing от PrimeVue (data-primevue-style-id="global-style"):
-   инжектируется после нашего CSS, поэтому перекрываем через !important. */
-*,
-*::before,
-*::after {
-  box-sizing: content-box !important;
-}
-
 /* Mount points — без padding (padding на .languages-grid / .content-grid в mgr-ui.css) */
 #localizator3-content-app,
 #localizator3-languages-app {
