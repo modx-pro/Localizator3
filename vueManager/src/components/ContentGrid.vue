@@ -120,7 +120,7 @@
       <div class="loc-toolbar__actions content-grid__actions">
         <Button
           size="small"
-          icon="pi pi-check"
+          icon="pi pi-save"
           :severity="saveSeverity"
           :aria-label="lexicon.localizator_save || 'Save'"
           :title="lexicon.localizator_save || 'Save'"
