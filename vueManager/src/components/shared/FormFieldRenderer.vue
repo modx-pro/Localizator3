@@ -1,51 +1,77 @@
 <template>
   <div
-    class="form-field"
-    :class="{ 'form-field--full': isFullWidth }"
+    class="loc-form-field"
+    :class="fieldClass"
   >
-    <label v-if="field.caption" :for="inputId" class="form-field__label">
+    <label
+      v-if="field.caption && !(field.type === 'tv' && field.tvType === 'hidden')"
+      :for="inputId"
+      class="loc-form-label"
+    >
       {{ field.caption }}
-      <span v-if="field.required" class="form-field__required">*</span>
+      <span v-if="field.required" class="loc-form-label__required">*</span>
+      <span
+        v-if="field.type === 'tv' && field.description"
+        class="loc-form-label__desc"
+      >{{ field.description }}</span>
     </label>
 
-    <InputText
-      v-if="field.type === 'text'"
+    <TvFieldControl
+      v-if="field.type === 'tv'"
+      :field="field"
+      :model-value="modelValue"
+      @update:model-value="updateValue"
+    />
+
+    <RichtextField
+      v-else-if="field.type === 'richtext'"
       :id="inputId"
-      v-model="modelValue"
+      :name="field.field"
+      :model-value="modelValue"
       :required="field.required"
-      class="form-field__input"
+      :rows="rows"
+      @update:model-value="updateValue"
+    />
+
+    <InputText
+      v-else-if="field.type === 'text'"
+      :id="inputId"
+      :model-value="modelValue"
+      :required="field.required"
+      @update:model-value="updateValue"
     />
 
     <Textarea
-      v-else-if="isTextareaType"
+      v-else-if="field.type === 'textarea'"
       :id="inputId"
-      v-model="modelValue"
+      :model-value="modelValue"
       :required="field.required"
-      :rows="textareaRows"
-      class="form-field__input"
-    />
-
-    <Select
-      v-else-if="field.type === 'select'"
-      :id="inputId"
-      v-model="modelValue"
-      :options="selectOptions"
-      :option-label="selectOptionLabel"
-      :option-value="selectOptionValue"
-      :placeholder="field.caption"
-      :disabled="selectDisabled"
-      :empty-message="emptyMessage"
-      class="form-field__input"
+      :rows="rows"
+      @update:model-value="updateValue"
     />
 
     <InputNumber
       v-else-if="field.type === 'number'"
       :input-id="inputId"
-      v-model="modelValue"
-      class="form-field__input"
+      :model-value="modelValue"
+      @update:model-value="updateValue"
+      fluid
     />
 
-    <div v-else class="form-field__unsupported">
+    <Select
+      v-else-if="field.type === 'select'"
+      :input-id="inputId"
+      :model-value="modelValue"
+      :options="options"
+      option-label="name"
+      option-value="key"
+      :placeholder="field.caption"
+      :disabled="disabled"
+      :empty-message="emptyMessage"
+      @update:model-value="updateValue"
+    />
+
+    <div v-else class="loc-form-unsupported">
       Unsupported field type: {{ field.type }}
     </div>
   </div>
@@ -53,7 +79,9 @@
 
 <script setup>
 import { computed } from 'vue'
-import { InputText, Textarea, Select, InputNumber } from 'primevue'
+import { InputText, Textarea, InputNumber, Select } from 'primevue'
+import RichtextField from './RichtextField.vue'
+import TvFieldControl from './TvFieldControl.vue'
 
 const props = defineProps({
   field: {
@@ -61,8 +89,16 @@ const props = defineProps({
     required: true,
   },
   modelValue: {
-    type: [String, Number, null],
+    type: [String, Number, Array, Object, null],
     default: null,
+  },
+  fieldClass: {
+    type: [String, Object, Array],
+    default: '',
+  },
+  rows: {
+    type: Number,
+    default: 4,
   },
   options: {
     type: Array,
@@ -82,59 +118,7 @@ const emit = defineEmits(['update:modelValue'])
 
 const inputId = computed(() => `field-${props.field.field}`)
 
-const isFullWidth = computed(() => {
-  const f = props.field
-  return f.field === 'content' || f.type === 'textarea' || f.type === 'richtext'
-})
-
-const isTextareaType = computed(() => {
-  return props.field.type === 'textarea' || props.field.type === 'richtext' || props.field.type === 'tv'
-})
-
-const textareaRows = computed(() => {
-  return props.field.field === 'content' ? 8 : 4
-})
-
-const selectOptions = computed(() => props.options)
-const selectOptionLabel = computed(() => 'name')
-const selectOptionValue = computed(() => 'key')
-const selectDisabled = computed(() => props.disabled)
-
-// v-model computed for different types
-const modelValue = computed({
-  get: () => props.modelValue,
-  set: (val) => emit('update:modelValue', val),
-})
+function updateValue(value) {
+  emit('update:modelValue', value)
+}
 </script>
-
-<style scoped>
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-}
-
-.form-field--full {
-  grid-column: 1 / -1;
-}
-
-.form-field__label {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--p-text-color, #374151);
-}
-
-.form-field__required {
-  color: #ef4444;
-  margin-left: 2px;
-}
-
-.form-field__input {
-  width: 100%;
-}
-
-.form-field__unsupported {
-  color: var(--p-text-muted-color, #6b7280);
-  font-size: 0.75rem;
-}
-</style>

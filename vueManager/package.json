@@ -9,17 +9,20 @@
     "build:content": "BUILD_ENTRY=content vite build",
     "build:languages": "BUILD_ENTRY=languages vite build",
     "build": "npm run build:content && npm run build:languages",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
-  "dependencies": {},
   "devDependencies": {
     "@primevue/themes": "^4.3.1",
     "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^29.1.1",
     "postcss-prefix-selector": "^2.1.1",
     "primeicons": "^7.0.0",
     "primevue": "^4.3.1",
     "rimraf": "^6.1.3",
     "vite": "^6.4.1",
+    "vitest": "^3.2.7",
     "vue": "^3.5.13"
   }
 }

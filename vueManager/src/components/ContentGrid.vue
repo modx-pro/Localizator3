@@ -108,57 +108,15 @@
         <TabPanels>
           <TabPanel v-for="tab in visibleTabs" :key="tab.id" :value="tab.id">
             <div class="loc-form-grid">
-              <div
+              <FormFieldRenderer
                 v-for="field in visibleFields(tab)"
                 :key="field.field"
-                class="loc-form-field"
-                :class="fieldClasses(field)"
-              >
-                <label
-                  v-if="field.caption && field.tvType !== 'hidden'"
-                  :for="'field-' + field.field"
-                  class="loc-form-label"
-                >
-                  {{ field.caption }}
-                  <span v-if="field.required" class="loc-form-label__required">*</span>
-                  <span
-                    v-if="field.type === 'tv' && field.description"
-                    class="loc-form-label__desc"
-                  >{{ field.description }}</span>
-                </label>
-                <TvFieldControl
-                  v-if="field.type === 'tv'"
-                  :field="field"
-                  v-model="form[tvFieldName(field)]"
-                />
-                <InputText
-                  v-else-if="field.type === 'text'"
-                  :id="'field-' + field.field"
-                  v-model="form[field.field]"
-                  :required="field.required"
-                />
-                <RichtextField
-                  v-else-if="field.type === 'richtext'"
-                  :id="'field-' + field.field"
-                  :name="field.field"
-                  v-model="form[field.field]"
-                  :required="field.required"
-                  :rows="field.field === 'content' ? 12 : 6"
-                />
-                <Textarea
-                  v-else-if="field.type === 'textarea'"
-                  :id="'field-' + field.field"
-                  v-model="form[field.field]"
-                  :required="field.required"
-                  :rows="field.field === 'content' ? 12 : 4"
-                />
-                <InputNumber
-                  v-else-if="field.type === 'number'"
-                  :input-id="'field-' + field.field"
-                  v-model="form[field.field]"
-                  fluid
-                />
-              </div>
+                :field="field"
+                :field-class="fieldClasses(field)"
+                :model-value="field.type === 'tv' ? form[tvFieldName(field)] : form[field.field]"
+                :rows="field.field === 'content' ? 12 : (field.type === 'richtext' ? 6 : 4)"
+                @update:model-value="form[field.type === 'tv' ? tvFieldName(field) : field.field] = $event"
+              />
             </div>
           </TabPanel>
         </TabPanels>
@@ -171,8 +129,7 @@
 import { toRef, onMounted, watch } from 'vue'
 import { getPrimarySaveSeverity } from '../app/primevueTheme.js'
 import { useContentForm } from '../composables/useContentForm.js'
-import TvFieldControl from './shared/TvFieldControl.vue'
-import RichtextField from './shared/RichtextField.vue'
+import FormFieldRenderer from './shared/FormFieldRenderer.vue'
 
 const props = defineProps({
   resourceId: { type: Number, required: true },
