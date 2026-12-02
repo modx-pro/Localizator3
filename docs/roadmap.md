@@ -112,7 +112,7 @@ Localizator3 использует модель **«один ресурс — N �
 | F2-05 | Rich text (MODX RTE) | ✅ | — | Babel native | content и richtext-TV через `MODx.loadRTE` / Ace (`TvRenderedInput`) |
 | F2-06 | **Duplicate localization** | ⬜ | P1 | Polylang | «Скопировать с языка X» (SimpleCopy+) |
 | F2-07 | **Sync shared TV/fields** | ⬜ | P2 | Babel TV sync | Поля «одинаковые для всех языков» |
-| F2-08 | Unsaved changes warning | ⬜ | P2 | WPML | При смене языка в dropdown |
+| F2-08 | Unsaved changes warning | ⬜ | P2 | WPML | При смене языка в dropdown; входит в 1.2.0 |
 | F2-09 | Фильтр TV на вкладке (`localizator3_enabled`) | ✅ | — | — | Чекбокс на форме TV; список в getformconfig |
 | F2-10 | Vue composables + декомпозиция | ✅ | — | — | composables в grids; ContentGrid ≤400 через `useContentForm` |
 | F2-11 | Native default language | ✅ | — | Polylang/Lingua | `localizator3_default_from_resource` |
@@ -203,7 +203,7 @@ Localizator3 использует модель **«один ресурс — N �
 | F9-01 | VueTools Import Map + lean bundles | ✅ | — | — | ~14–21 KB entries |
 | F9-02 | События OnBuild*, OnSave*, OnRemove*, OnToggle* | ✅ | — | Drupal hooks | [customization.md](./customization.md), [api.md](./api.md) |
 | F9-03 | REST-like processors mgr/* | ✅ | — | — | api.md |
-| F9-04 | VueTools ≥1.1.2 hard check | 🔶 | P1 | — | Resolver warn + install attempt; нужен block UI без VueTools |
+| F9-04 | VueTools ≥1.1.2 hard check | 🔶 | P1 | — | Resolver warn + install attempt; в 1.2.0 — понятная ошибка вместо сломанного UI |
 | F9-05 | PHPUnit processors + Vitest composables | ⬜ | P2 | — | Есть тесты переводчиков; processors/composables — нет |
 | F9-06 | TypeScript vueManager | ⬜ | P3 | — | Поэтапная миграция |
 | F9-07 | OpenAPI / docs api для mgr/* | ⬜ | P3 | — | Postman collection |
@@ -217,7 +217,7 @@ Localizator3 использует модель **«один ресурс — N �
 |----|--------|--------|---|----------------|
 | F10-01 | Подключить composables в grids | ✅ | — | F2-10 |
 | F10-02 | Удалить неиспользуемые *FormDialog.vue | ✅ | — | F2-10 |
-| F10-03 | FormFieldRenderer для полей Document | 🔶 | P0 | F2-12 |
+| F10-03 | FormFieldRenderer для полей Document | 🔶 | P0 | F2-12 | В 1.2.0: richtext/TV, подписи, hidden, классы |
 | F10-04 | ContentGrid / LanguagesGrid < 400 строк | ✅ | — | F2-10 |
 | F10-05 | Единый error/toast слой | ✅ | — | F3-* |
 | F10-06 | Manager chrome / mgr-ui.css | ✅ | — | F9-08 |
@@ -266,23 +266,26 @@ gantt
 
 ---
 
-### Далее — «Manager UX + SEO slugs»
+### 1.2.0-beta — «Manager UX + SEO slugs» (план)
 
-**Epics:** F2, F3, F4, F10
+**Epics:** F1, F2, F3, F4, F9, F10
 
 | Фича | ID |
 |------|-----|
 | FormFieldRenderer для Document | F10-03 |
+| Hard check VueTools ≥ 1.1.2-pl | F9-04 |
+| Unsaved changes warning | F2-08 |
 | Compact overview переводов | F2-04 |
 | Duplicate с другого языка | F2-06 |
 | Batch translate | F3-04 |
-| Локализованный alias | F4-04 |
+| Локализованный alias (за feature flag) | F4-04 |
+| Локализованные meta: UI и валидация | F4-05 |
 | Rank DnD, host validation | F1-05, F1-06 |
-| PHPUnit getformconfig / content/* | F9-05 |
+| PHPUnit processors + Vitest composables | F9-05 |
 
 ---
 
-### 1.2.0 — «Commerce + exchange»
+### 1.3.0 — «Commerce + exchange»
 
 **Epics:** F5, F6, F8
 
@@ -296,7 +299,7 @@ gantt
 
 ---
 
-### 1.3.0 — «Workflow + ecosystem»
+### 1.4.0 — «Workflow + ecosystem»
 
 **Epics:** F3, F7, F9
 
@@ -317,12 +320,13 @@ F1-08 · F3-07 · F3-08 · F4-06 · F5-06 · F7-03 … F7-05 · F8-03 · F9-06 �
 
 ---
 
-## Текущее состояние (1.1.1-beta, 2026-11-13)
+## Текущее состояние (1.1.9-beta, 2026-12-02)
 
 | Область | Статус |
 |---------|--------|
 | MODX 3, PHP 8.2+, xPDO | ✅ |
 | Frontend snippets, Fenom, SEO, CLI | ✅ |
+| `getCurrentLanguage` (1.1.8) | ✅ key, cultureKey, name, http_host |
 | miniShop3 товары + опции | ✅ |
 | mSearch | ✅ |
 | Vue UI «Языки» | ✅ DataTable + Dialog |
@@ -333,6 +337,8 @@ F1-08 · F3-07 · F3-08 · F4-06 · F5-06 · F7-03 … F7-05 · F8-03 · F9-06 �
 | Lean bundles | ✅ content ~21 KB, languages ~14 KB |
 | Composables в grids | ✅ `useConnector` / `useContentForm` / `useGridCrud` и др. |
 | Размер ContentGrid / LanguagesGrid | ✅ ≤400 строк (gate) |
+| Uninstall resolver (1.1.9) | ✅ без `uninstall_elements.php` |
+| Manager layout (1.1.9) | ✅ TV-поля 32px, остальные вкладки без изменений |
 
 ---
 
@@ -352,11 +358,13 @@ F1-08 · F3-07 · F3-08 · F4-06 · F5-06 · F7-03 … F7-05 · F8-03 · F9-06 �
 ## Definition of Done (фича)
 
 1. Код + `npm run build` + `php _build/build.php`
-2. Запись в `changelog.txt`
+2. Запись в `CHANGELOG.md` и `docs/changelog.txt`
 3. Обновлён `docs/` (api / customization / integration-*)
 4. ID фичи (F*-**) в changelog или MR
 5. Smoke-test: «Языки» + вкладка «Локализация»
-6. Для UI — без регрессии layout (ширина, scroll)
+6. Для UI — без регрессии layout: замерить геометрию вкладок до и после (`tests/e2e/manager-layout.mjs`, см. пример вызова в шапке файла)
+7. Установка и удаление пакета проверяются на стенде (`project.test`), не на dev
+8. Code review после каждой фазы: замечания исправляются до начала следующей
 
 ---
 
@@ -367,7 +375,7 @@ F1-08 · F3-07 · F3-08 · F4-06 · F5-06 · F7-03 … F7-05 · F8-03 · F9-06 �
 3. После анализа конкурентов — секция «Референс», не обязательный scope.
 4. Версия из `_build/config.inc.php`.
 
-*Последнее обновление: 2026-11-24.*
+*Последнее обновление: 2026-12-02.*
 
 ---
 
