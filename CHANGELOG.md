@@ -10,20 +10,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [1.2.0-beta] - 2026-12-02
 
-### Added
 - F2-04: compact translation overview with the active state and the share of filled fields.
 - F2-06: `mgr/content/duplicate` copies document fields and localized TV values into a new language. TVs without `localizator3_enabled` are skipped.
 - F2-08: unsaved changes dialog with three choices when switching languages and a warning on page unload.
 - F3-04: batch translation for several languages through the existing translate processor.
 - F4-05: SEO field hints and configurable length limits for `seotitle`, `description` and `keywords`.
-
-### Changed
 - F9-04: an unsupported VueTools version now stops package installation and shows a clear message in the manager.
 - F10-03: document fields render through `FormFieldRenderer`; richtext, TVs, captions and hidden fields behave as before.
-- New manager dialogs use compact buttons consistent with the MODX 3 manager.
-
-### Deferred
-- F4-04 (localized alias): a spike showed it needs storage, routing, canonical/hreflang/sitemap and switcher changes, so it moved to 1.3.0.
+- Translation status is shown as a readable badge, and the enable/disable button changes its label and appearance.
+- Manager dialogs use compact buttons and a common width; the duplicate dialog has a clearer layout and explanations.
+- Localizator3 confirmations use their own group, so the automatic-translate popup no longer appears twice.
+- F4-04 (localized alias) moved to 1.3.0 after a spike showed it needs storage, routing, canonical/hreflang/sitemap and switcher changes.
 
 
 ## [1.1.9-beta] - 2026-12-02

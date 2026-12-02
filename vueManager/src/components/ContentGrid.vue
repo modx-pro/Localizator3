@@ -152,20 +152,22 @@
         />
         <template v-if="isEdit && form.id">
           <Button
-            v-if="!form.active"
-            icon="pi pi-power-off"
+            v-if="!isActiveFlag(form.active)"
+            size="small"
+            icon="pi pi-check-circle"
+            :label="lexicon.localizator_item_enable || 'Enable'"
             severity="success"
-            text
-            rounded
+            outlined
             :title="lexicon.localizator_item_enable"
             @click="toggleActive(true)"
           />
           <Button
             v-else
+            size="small"
             icon="pi pi-power-off"
+            :label="lexicon.localizator_item_disable || 'Disable'"
             severity="secondary"
-            text
-            rounded
+            outlined
             :title="lexicon.localizator_item_disable"
             @click="toggleActive(false)"
           />

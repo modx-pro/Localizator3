@@ -28,8 +28,16 @@
               </button>
             </td>
             <td>
-              <span :class="row.active ? 'loc-overview__yes' : 'loc-overview__no'">
-                {{ row.active ? '●' : '○' }}
+              <span
+                class="loc-overview__status"
+                :class="row.active ? 'loc-overview__status--on' : 'loc-overview__status--off'"
+              >
+                <span
+                  class="pi"
+                  :class="row.active ? 'pi-check-circle' : 'pi-minus-circle'"
+                  aria-hidden="true"
+                />
+                {{ statusLabel(row.active) }}
               </span>
             </td>
             <td>
@@ -98,6 +106,13 @@ function isFilled(value) {
   return true
 }
 
+function statusLabel(active) {
+  if (active) {
+    return props.lexicon.localizator_enabled || 'Enabled'
+  }
+  return props.lexicon.localizator_disabled || 'Disabled'
+}
+
 const rows = computed(() => props.languages.map((lang) => {
   const item = itemsByKey.value[lang.key] || null
   let percent = 0
@@ -161,12 +176,28 @@ const rows = computed(() => props.languages.map((lang) => {
   font: inherit;
 }
 
-.loc-overview__yes {
-  color: var(--loc-primary, #6cb24a);
+.loc-overview__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  line-height: 1.2;
 }
 
-.loc-overview__no {
+.loc-overview__status .pi {
+  font-size: 0.75rem;
+}
+
+.loc-overview__status--on {
+  color: #2f6b26;
+  background: #e7f4e4;
+}
+
+.loc-overview__status--off {
   color: var(--loc-text-muted, #5c656b);
+  background: var(--loc-surface-muted, #f1f1f1);
 }
 
 .loc-overview__percent {

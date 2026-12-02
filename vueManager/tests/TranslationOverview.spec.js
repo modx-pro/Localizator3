@@ -31,6 +31,12 @@ describe('TranslationOverview', () => {
     expect(rows[0].text()).toContain('50%')
   })
 
+  it('shows a readable active state for each translation', () => {
+    const rows = render().findAll('tbody tr')
+    expect(rows[0].text()).toContain('Enabled')
+    expect(rows[1].text()).toContain('Disabled')
+  })
+
   it('shows a missing translation for languages without a record', () => {
     const rows = render().findAll('tbody tr')
     expect(rows[1].text()).toContain('No translation')
