@@ -233,10 +233,10 @@ Canonical и hreflang-ссылки для SEO. Выводит `<link rel="canoni
 | Событие | Параметры | Описание |
 |---------|-----------|----------|
 | `OnBuildLocalizationTabs` | tabs, resource, user, customization | Построение вкладок формы локализации |
-| `OnBeforeFindLocalization` | — | Перед поиском языка из URL/host |
-| `OnFindLocalization` | — | После определения языка |
+| `OnBeforeFindLocalization` | http_host, request | Перед поиском языка из URL/host. На странице с `q` вызывается из `OnMODXInit` (приоритет `-1000`), раньше плагинов других пакетов на этом событии. `request` ещё не прошёл `sanitizeRequest` |
+| `OnFindLocalization` | http_host, request, language | После определения языка. На странице с `q` тоже из `OnMODXInit` |
 | `OnFindLocalizatorResource` | — | Поиск ресурса |
-| `OnToggleLocalizatorLanguage` | key, language | При установке текущего языка |
+| `OnToggleLocalizatorLanguage` | key, language, http_host, request | При установке текущего языка. На странице с `q` срабатывает внутри `OnMODXInit` |
 | `OnBeforeSaveLocalization` | — | Перед сохранением локализации |
 | `OnSaveLocalization` | — | После сохранения локализации |
 | `OnBeforeRemoveLocalization` | — | Перед удалением локализации |
@@ -249,8 +249,8 @@ Canonical и hreflang-ссылки для SEO. Выводит `<link rel="canoni
 
 | Событие | Назначение |
 |---------|------------|
-| `OnMODXInit` | Загрузка xPDO map |
-| `OnHandleRequest` | Определение языка |
+| `OnMODXInit` | Загрузка xPDO map. Страница с `q`: язык, cultureKey, base_url. Connector и XHR: `resolveConnectorLanguage()` |
+| `OnHandleRequest` | Язык из URL, если `OnMODXInit` не разобрал этот `q`: корень с пустым `q`, `q`, переписанный после `OnMODXInit`, XHR к странице. Приоритет `-100` |
 | `OnPageNotFound` | Роутинг URL |
 | `OnDocFormPrerender` | Вкладка Localizator |
 | `OnDocFormSave` | Синхронизация контента |

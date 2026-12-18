@@ -3,9 +3,13 @@
 /**
  * OnHandleRequest handler — finds localization from request.
  *
- * Full pages resolve the language from the URL. connector.php (pdoPage ajax,
- * package connectors) already resolved it in OnMODXInit. A second
- * findLocalization() here sees an empty or assets `q` and would switch back
+ * Full pages with `q` are resolved on OnMODXInit, before another plugin on
+ * this event can sendForward. This handler covers the site root (empty `q`)
+ * and a `q` that another plugin rewrote after OnMODXInit. XHR to a page is
+ * resolved here too: OnMODXInit treats it as connector language (Referer).
+ *
+ * connector.php already resolved the language in OnMODXInit. A second
+ * findLocalization() sees an empty or assets `q` and would switch back
  * to the root language.
  *
  * @var \MODX\Revolution\modX $modx
@@ -22,5 +26,10 @@ if (stripos($script, 'connector.php') !== false) {
 }
 
 $q_var = $modx->getOption('request_param_alias', null, 'q');
-$request = $_REQUEST[$q_var] ?? '';
+$raw = $_REQUEST[$q_var] ?? '';
+$request = is_string($raw) ? $raw : '';
+if ($localizator->resolvedRequest !== null && $localizator->resolvedRequest === $request) {
+    return;
+}
+
 $localizator->findLocalization($_SERVER['HTTP_HOST'] ?? '', $request);

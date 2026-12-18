@@ -11,7 +11,8 @@ return [
             'OnManagerPageBeforeRender' => [],
             // Load FetchLocalizator autoload before pdoTools/MS3 factories resolve pdotools_fetch_class
             'OnMODXInit' => ['priority' => -1000],
-            'OnHandleRequest' => [],
+            // Before routers that sendForward on the same event (mFilter and others use 0).
+            'OnHandleRequest' => ['priority' => -100],
             'OnPageNotFound' => [],
             'OnLoadWebDocument' => ['priority' => 10],
             'OnDocFormSave' => [],

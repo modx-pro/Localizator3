@@ -71,11 +71,12 @@
 
 ## Поток определения языка
 
-1. **OnHandleRequest** — вызов `findLocalization(HTTP_HOST, request)` (полноценные страницы)
-2. Поиск по HTTP host + первый сегмент URL
-3. При `auto_detect_language` — cookie `localizator3_key`, Accept-Language (редирект на URL языка)
-4. Установка `localizator3_key`, **cultureKey**, site_url, base_url
-5. **OnToggleLocalizatorLanguage** — интеграции, кэш
+1. **OnMODXInit** — если в запросе уже есть `q`, `findLocalization(HTTP_HOST, request)`. Событие идёт до `OnHandleRequest`, поэтому `sendForward` другого плагина видит `localizator3_key` и `base_url`.
+2. **OnHandleRequest** — тот же вызов для корня с пустым `q` и для `q`, который другой плагин переписал после `OnMODXInit`. XHR к странице тоже доходит сюда: на `OnMODXInit` он идёт как connector (Referer). Приоритет в поставке `-100`.
+3. Поиск по HTTP host + первый сегмент URL
+4. При `auto_detect_language` — cookie `localizator3_key`, Accept-Language (редирект на URL языка)
+5. Установка `localizator3_key`, **cultureKey**, site_url, base_url
+6. **OnToggleLocalizatorLanguage** — интеграции, кэш
 
 `site_url` — схема плюс HTTP HOST языка (`https://dev.example.ru/en/`). `base_url` — только путь этого адреса (`/` или `/en/`). Если в HTTP HOST нет `http://` или `https://`, схема берётся из запроса: `HTTPS`, порт 443, `X-Forwarded-Proto: https`, `X-Forwarded-Ssl: on`. Иначе остаётся `MODX_URL_SCHEME`. Тот же признак ставит cookie `localizator3_key` с флагом `Secure`. Редирект автоопределения языка использует ту же схему. Голый адрес языка без слэша, например `/en`, постоянно переезжает на `/en/`, прежде чем выберется корневой язык.
 
@@ -110,8 +111,8 @@
 
 | Событие | Handler | Назначение |
 |---------|---------|------------|
-| `OnMODXInit` | OnMODXInit.php | xPDO map; connector/AJAX → `resolveConnectorLanguage()` (param → Referer → host → cookie) |
-| `OnHandleRequest` | OnHandleRequest.php | Определение языка из URL/host |
+| `OnMODXInit` | OnMODXInit.php | xPDO map; страница с `q` → `findLocalization()`; connector/AJAX → `resolveConnectorLanguage()` |
+| `OnHandleRequest` | OnHandleRequest.php | Корень с пустым `q`, `q` переписанный после `OnMODXInit`, XHR к странице. Приоритет `-100` |
 | `OnPageNotFound` | OnPageNotFound.php | Роутинг URL локализации |
 | `OnDocFormPrerender` | OnDocFormPrerender.php | Вкладка Localizator в форме ресурса |
 | `OnDocFormSave` | OnDocFormSave.php | Синхронизация контента по умолчанию |
@@ -158,10 +159,10 @@
 | Событие | Параметры | Описание |
 |---------|-----------|----------|
 | `OnBuildLocalizationTabs` | tabs, resource, user, customization | Построение вкладок формы |
-| `OnBeforeFindLocalization` | — | Перед поиском языка |
-| `OnFindLocalization` | — | После определения языка |
+| `OnBeforeFindLocalization` | http_host, request | Перед поиском языка. На странице с `q` вызывается из `OnMODXInit` (приоритет `-1000`), раньше плагинов других пакетов. `request` ещё не прошёл `sanitizeRequest` |
+| `OnFindLocalization` | http_host, request, language | После определения языка. На странице с `q` тоже из `OnMODXInit` |
 | `OnFindLocalizatorResource` | — | Поиск ресурса |
-| `OnToggleLocalizatorLanguage` | key, language | При установке языка |
+| `OnToggleLocalizatorLanguage` | key, language | При установке языка. На странице с `q` срабатывает внутри `OnMODXInit` |
 | `OnBeforeSaveLocalization` | — | Перед сохранением локализации |
 | `OnSaveLocalization` | — | После сохранения |
 | `OnBeforeRemoveLocalization` | — | Перед удалением локализации |
