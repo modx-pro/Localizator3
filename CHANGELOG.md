@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- mFilter reads localized TV values, resource fields and product option values. `OnMFilterInit` registers the list type `localizator`, keeps `number` on the stock class unless `"localizator": true`, and takes `parents` / `ms3_categories` labels from the resource translation. Relative filter URLs get `base_url`. `localizator3_mfilter_lexicon` loads a lexicon topic for `@LEXICON` labels.
+
+### Changed
+- `getLanguageList` and `getLocalizedCanonical` keep the current request tail (filter segments, pagination, query string without `q`) when the link is for the open resource. `makeLocalizedUrl` and the sitemap do not.
+
 ## [1.2.1-beta] - 2026-12-18
 
 ### Fixed

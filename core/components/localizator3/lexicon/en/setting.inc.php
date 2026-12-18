@@ -70,6 +70,9 @@ $_lang['setting_localizator3_disabled_templates_desc'] = 'Comma-separated list o
 $_lang['setting_localizator3_404_if_no_localization'] = '404 for documents without localization';
 $_lang['setting_localizator3_404_if_no_localization_desc'] = 'When enabled, show 404 instead of original content when a document has no localization for the current language (SEO).';
 
+$_lang['setting_localizator3_mfilter_lexicon'] = 'Lexicon topic for mFilter labels';
+$_lang['setting_localizator3_mfilter_lexicon_desc'] = 'Topic loaded on OnMFilterInit, for example site:default. An empty value loads nothing. Filter labels come from an already loaded lexicon via @LEXICON:key.';
+
 $_lang['setting_localizator3_auto_detect_language'] = 'Auto-detect visitor language';
 $_lang['setting_localizator3_auto_detect_language_desc'] = 'When enabled, redirect first-time visitors to the language version based on Accept-Language header or cookie.';
 $_lang['setting_localizator3_request_language_param'] = 'Language request parameter';
