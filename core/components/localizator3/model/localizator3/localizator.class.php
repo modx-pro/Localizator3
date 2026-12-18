@@ -5,6 +5,9 @@ class localizator
     /** @var modX $modx */
     public $modx;
 
+    /** @var string|null Request alias already passed to findLocalization on OnMODXInit */
+    public $resolvedRequest = null;
+
 
     /**
      * @param modX $modx
@@ -647,7 +650,9 @@ class localizator
     /**
      * Resolve language for connector / AJAX: request param → Referer path → HTTP host → cookie.
      *
-     * Full page requests still use OnHandleRequest → findLocalization(URL).
+     * Full pages with `q` resolve on OnMODXInit (`resolvedRequest`).
+     * OnHandleRequest repeats that only when this request alias was not
+     * resolved yet, including XHR to a page and a `q` rewritten afterwards.
      * Package connectors often never send X-Requested-With and have empty `q`,
      * so cultureKey stayed at the system default (e.g. ru) while the UI was en.
      *

@@ -1,11 +1,14 @@
 <?php
 
 /**
- * OnMODXInit handler — loads xPDO map and syncs language for AJAX / connectors.
+ * OnMODXInit handler — loads xPDO map and resolves the request language.
  *
- * Full pages: OnHandleRequest → findLocalization(URL).
- * Connectors: often no `q`, no X-Requested-With — resolve via Referer / cookie
- * so cultureKey matches the storefront language (not only system cultureKey).
+ * This event runs before OnHandleRequest. A router plugin on OnHandleRequest
+ * (mFilter and others) can sendForward and end the request, so the language
+ * has to be known already: localizator3_key, cultureKey and base_url.
+ *
+ * Full pages with `q`: findLocalization(URL).
+ * Connectors and XHR: often no page `q` — Referer, then cookie.
  *
  * @var \MODX\Revolution\modX $modx
  * @var localizator $localizator
@@ -50,4 +53,12 @@ $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH'])
 
 if ($isAjax || $isConnector) {
     $localizator->resolveConnectorLanguage();
+    return;
+}
+
+$qVar = $modx->getOption('request_param_alias', null, 'q');
+$request = isset($_REQUEST[$qVar]) && is_string($_REQUEST[$qVar]) ? $_REQUEST[$qVar] : '';
+if ($request !== '') {
+    $localizator->resolvedRequest = $request;
+    $localizator->findLocalization((string) ($_SERVER['HTTP_HOST'] ?? ''), $request);
 }

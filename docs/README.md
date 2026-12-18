@@ -32,6 +32,7 @@
 |----------|----------|
 | [integration-minishop3.md](./integration-minishop3.md) | Товары, опции, Fenom-модификаторы MS3 |
 | [integration-msearch.md](./integration-msearch.md) | Индексация локализованных полей |
+| [integration-mfilter.md](./integration-mfilter.md) | Фильтры mFilter по переводам TV и полей ресурса |
 
 ---
 

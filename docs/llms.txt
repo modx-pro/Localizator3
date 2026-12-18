@@ -10,6 +10,7 @@
 - [docs/customization.md]: OnBuildLocalizationTabs, getformconfig
 - [docs/integration-minishop3.md]: miniShop3
 - [docs/integration-msearch.md]: mSearch
+- [docs/integration-mfilter.md]: mFilter (свой тип фильтра по локализованным значениям)
 - [docs/roadmap.md]: План F1–F10 (+ F9-08 theme, F2-12/13 TV), сравнение с Babel/WPML/Drupal
 
 ## Requirements
