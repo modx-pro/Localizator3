@@ -70,6 +70,9 @@ $_lang['setting_localizator3_disabled_templates_desc'] = 'Перечень ID ш
 $_lang['setting_localizator3_404_if_no_localization'] = '404 для документов без локализации';
 $_lang['setting_localizator3_404_if_no_localization_desc'] = 'При включении показывать 404 вместо оригинального контента, если у документа нет локализации для текущего языка (SEO).';
 
+$_lang['setting_localizator3_mfilter_lexicon'] = 'Топик лексикона для подписей mFilter';
+$_lang['setting_localizator3_mfilter_lexicon_desc'] = 'Топик, который загружается на OnMFilterInit, например site:default. Пустое значение ничего не загружает. Подписи фильтров берите из уже загруженного лексикона через @LEXICON:ключ.';
+
 $_lang['setting_localizator3_auto_detect_language'] = 'Автоопределение языка посетителя';
 $_lang['setting_localizator3_auto_detect_language_desc'] = 'При включении перенаправлять новых посетителей на версию по Accept-Language или cookie.';
 $_lang['setting_localizator3_request_language_param'] = 'Параметр запроса с языком';

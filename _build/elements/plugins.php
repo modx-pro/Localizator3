@@ -20,6 +20,8 @@ return [
             'pdoToolsOnFenomInit' => [],
             'mseOnBeforeIndex' => [],
             'mseOnGetWorkFields' => [],
+            // mFilter creates this event. The handler returns when mFilter is not installed.
+            'OnMFilterInit' => [],
         ],
     ],
 ];

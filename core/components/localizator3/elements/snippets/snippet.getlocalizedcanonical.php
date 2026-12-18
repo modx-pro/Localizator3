@@ -28,6 +28,27 @@ $languages = $modx->getCollection(\localizator3\localizatorLanguage::class, $q);
 
 $links = [];
 
+$filterUrlFile = dirname(__DIR__, 2) . '/model/localizator3/mfilter/FilterUrl.php';
+if (is_file($filterUrlFile)) {
+    require_once $filterUrlFile;
+}
+$currentResourceId = $modx->resource ? (int) $modx->resource->get('id') : 0;
+$keepFilterTail = class_exists(\localizator3\MFilter\FilterUrl::class)
+    && \localizator3\MFilter\FilterUrl::forCurrentResource($id, $currentResourceId);
+$filterSuffix = '';
+$filterQuery = [];
+if ($keepFilterTail) {
+    $filterSuffix = \localizator3\MFilter\FilterUrl::filterSuffix(
+        (string) ($_SERVER['REQUEST_URI'] ?? ''),
+        (string) $modx->getOption('base_url'),
+        (string) $modx->resource->get('uri')
+    );
+    $filterQuery = \localizator3\MFilter\FilterUrl::requestQuery(
+        $_GET,
+        (string) $modx->getOption('request_param_alias', null, 'q')
+    );
+}
+
 foreach ($languages as $language) {
     $url = $modx->runSnippet('makeLocalizedUrl', [
         'id' => $id,
@@ -37,6 +58,9 @@ foreach ($languages as $language) {
     ]);
     if (empty($url)) {
         continue;
+    }
+    if ($keepFilterTail) {
+        $url = \localizator3\MFilter\FilterUrl::appendTail($url, $filterSuffix, $filterQuery);
     }
     $hreflang = $language->get('cultureKey') ?: $language->get('key');
     $links[] = [

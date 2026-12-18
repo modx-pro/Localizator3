@@ -17,6 +17,7 @@
 | `localizator3_404_if_no_localization` | bool | false | Показывать 404, если нет локализации для текущего языка. Событие: `OnHasLocalizatorError404` |
 | `localizator3_auto_detect_language` | bool | false | Автоопределение языка по Accept-Language / cookie `localizator3_key` |
 | `localizator3_request_language_param` | string | `language` | GET/POST-параметр с явным ключом языка; приоритетнее cookie в connector/AJAX и auto-detect. Пустое значение отключает |
+| `localizator3_mfilter_lexicon` | string | пусто | Топик лексикона для подписей mFilter, например `site:default`. Загружается на `OnMFilterInit`. Пустое значение ничего не грузит |
 | `localizator3_debug_log` | bool | false | Отладочное логирование в `core/cache/logs/error.log` с префиксом `[localizator3]` |
 
 На вкладке «Локализация» показываются только TV с включённым флагом `localizator3_enabled` на форме TV (чекбокс «доступно в локализациях»).

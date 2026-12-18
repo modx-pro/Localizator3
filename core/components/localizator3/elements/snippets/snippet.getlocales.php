@@ -37,6 +37,27 @@ $scriptProperties['sortby'] = $sortby;
 $scriptProperties['sortdir'] = $sortdir;
 $locales = $pdoFetch->getCollection(\localizator3\localizatorLanguage::class, $where, $scriptProperties);
 
+$filterUrlFile = dirname(__DIR__, 2) . '/model/localizator3/mfilter/FilterUrl.php';
+if (is_file($filterUrlFile)) {
+    require_once $filterUrlFile;
+}
+$currentResourceId = $modx->resource ? (int) $modx->resource->get('id') : 0;
+$keepFilterTail = class_exists(\localizator3\MFilter\FilterUrl::class)
+    && \localizator3\MFilter\FilterUrl::forCurrentResource((int) $pageId, $currentResourceId);
+$filterSuffix = '';
+$filterQuery = [];
+if ($keepFilterTail) {
+    $filterSuffix = \localizator3\MFilter\FilterUrl::filterSuffix(
+        (string) ($_SERVER['REQUEST_URI'] ?? ''),
+        (string) $modx->getOption('base_url'),
+        (string) $modx->resource->get('uri')
+    );
+    $filterQuery = \localizator3\MFilter\FilterUrl::requestQuery(
+        $_GET,
+        (string) $modx->getOption('request_param_alias', null, 'q')
+    );
+}
+
 $output = '';
 $data = [];
 $languages = [];
@@ -70,6 +91,9 @@ if ($locales) {
         }
         if (!$publicUrl) {
             $url = '';
+        }
+        if ($url !== '' && $keepFilterTail) {
+            $url = \localizator3\MFilter\FilterUrl::appendTail($url, $filterSuffix, $filterQuery);
         }
 
         $languages[] = array_merge(
