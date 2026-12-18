@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.1-beta] - 2026-12-18
+
 ### Fixed
 - Language, cultureKey and base_url are set on OnMODXInit for a full page that already has `q`, before OnHandleRequest. A plugin that sendForward on that event (mFilter SEO URLs such as `page--3`) no longer renders the page in the system language. OnHandleRequest still resolves the site root, a `q` rewritten after OnMODXInit, and XHR to a page. Its packaged priority is -100 so it still runs before routers left at 0. [#60](https://github.com/modx-pro/Localizator3/issues/60)
 
