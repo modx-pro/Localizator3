@@ -40,6 +40,21 @@ check(
 check(FilterUrl::filterSuffix('/katalog/', '/', 'katalog/') === '', 'catalog without a tail');
 check(FilterUrl::filterSuffix('/en/other/', '/en/', 'katalog') === '', 'another path has no tail');
 
+check(FilterUrl::withBaseUrl('catalog', '/en/') === 'en/catalog', 'another resource uri is prefixed once');
+check(
+    FilterUrl::filterSuffix('/en/catalog/page--2/', '/en/', 'catalog/') === 'page--2/',
+    'tail uses the resource uri, not a fixed slug'
+);
+check(
+    FilterUrl::filterSuffix('/fleet/yachts/yacht_type--motor-yacht/', '/', 'fleet/yachts/') === 'yacht_type--motor-yacht/',
+    'nested resource uri keeps the filter tail'
+);
+check(FilterUrl::filterSuffix('/en/catalog/', '/en/', 'katalog') === '', 'a different uri has no tail');
+check(
+    FilterUrl::appendTail('https://host/en/catalog/', 'page--2/', []) === 'https://host/en/catalog/page--2/',
+    'tail is appended to the current resource uri'
+);
+
 check(FilterUrl::forCurrentResource(4, 4) === true, 'current resource keeps the tail');
 check(FilterUrl::forCurrentResource(8, 4) === false, 'another resource does not');
 check(FilterUrl::forCurrentResource(0, 4) === false, 'empty id does not');

@@ -14,6 +14,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - `getLanguageList` and `getLocalizedCanonical` keep the current request tail (filter segments, pagination, query string without `q`) when the link is for the open resource. `makeLocalizedUrl` and the sitemap do not.
 
+### Fixed
+- The `localizator` list marks a value selected when the URL holds the original string, and returns the mFilter slug for the item chunk.
+
 ## [1.2.1-beta] - 2026-12-18
 
 ### Fixed

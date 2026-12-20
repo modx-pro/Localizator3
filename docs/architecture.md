@@ -123,7 +123,7 @@
 | `pdoToolsOnFenomInit` | pdoToolsOnFenomInit.php | Fenom-модификаторы |
 | `mseOnBeforeIndex` | mseOnBeforeIndex.php | Индексация для mSearch |
 | `mseOnGetWorkFields` | mseOnGetWorkFields.php | Расширение полей mSearch |
-| `OnMFilterInit` | OnMFilterInit.php | Список `localizator`, число с флагом, подписи `parents` и `ms3_categories`, префикс `base_url`. Если mFilter не установлен, обработчик выходит |
+| `OnMFilterInit` | OnMFilterInit.php | Список `localizator`, число с флагом, подписи `parents` и `ms3_categories`, префикс `base_url`. Список отдаёт алиас mFilter и отмечает пункт по исходной строке адреса. Если mFilter не установлен, обработчик выходит |
 
 ---
 
