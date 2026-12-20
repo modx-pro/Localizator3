@@ -62,11 +62,36 @@ class FilterUrl
     }
 
     /**
+     * Ключи сегментов хвоста: `yacht_type--red/page--2/` даёт `yacht_type` и `page`.
+     *
+     * @return list<string>
+     */
+    public static function suffixFilterKeys(string $suffix): array
+    {
+        $keys = [];
+        foreach (explode('/', trim($suffix, '/')) as $segment) {
+            if ($segment === '') {
+                continue;
+            }
+            if (preg_match('/^([A-Za-z0-9|_]+)--/', $segment, $match)
+                || preg_match('/^([A-Za-z0-9|]+(?:_[A-Za-z0-9|]+)*)_([^_].*)$/', $segment, $match)
+            ) {
+                $keys[] = $match[1];
+            }
+        }
+
+        return array_values(array_unique($keys));
+    }
+
+    /**
      * @param array<string, mixed> $query
      */
-    public static function requestQuery(array $query, string $qVar = 'q'): array
+    public static function requestQuery(array $query, string $qVar = 'q', string $suffix = ''): array
     {
         unset($query[$qVar]);
+        foreach (self::suffixFilterKeys($suffix) as $key) {
+            unset($query[$key], $query[$key . '[]']);
+        }
 
         return $query;
     }

@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - The `localizator` list marks a value selected when the URL holds the original string, and returns the mFilter slug for the item chunk.
 - `getLanguageList` and `getLocalizedCanonical` load `FilterUrl` from the component path. A snippet stored in the database is included from the MODX cache, so a path relative to the snippet file missed that class and dropped the address tail.
+- A slug stored with the original value is resolved to the translation of the current page, so the translated checkbox is checked. Language and hreflang links keep the path tail and drop the filter query that mFilter copies into `$_GET`.
 
 ## [1.2.1-beta] - 2026-12-18
 

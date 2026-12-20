@@ -27,6 +27,7 @@ require_once $mfilterPath . 'FilterContextIds.php';
 require_once $mfilterPath . 'LocalizatorFilterType.php';
 require_once $mfilterPath . 'LocalizatorNumberFilterType.php';
 require_once $mfilterPath . 'LocalizedUrlBuilder.php';
+require_once $mfilterPath . 'LocalizedSlugManager.php';
 require_once $mfilterPath . 'CategoryLabels.php';
 
 $columns = new \localizator3\MFilter\LocalizedColumns($modx);
@@ -63,6 +64,18 @@ try {
     }
 } catch (\ReflectionException $e) {
     $modx->log(\modX::LOG_LEVEL_ERROR, '[localizator3] mFilter urlBuilder is not replaceable');
+}
+
+if (class_exists(\MFilter\Services\Slug\SlugManager::class)) {
+    try {
+        $property = new \ReflectionProperty($mfilter, 'slugManager');
+        $current = $property->getValue($mfilter);
+        if (!$current instanceof \localizator3\MFilter\LocalizedSlugManager) {
+            $property->setValue($mfilter, new \localizator3\MFilter\LocalizedSlugManager($modx, $mfilter, $columns));
+        }
+    } catch (\ReflectionException $e) {
+        $modx->log(\modX::LOG_LEVEL_ERROR, '[localizator3] mFilter slugManager is not replaceable');
+    }
 }
 
 $topic = trim((string) $modx->getOption('localizator3_mfilter_lexicon', null, ''));

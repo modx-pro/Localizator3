@@ -2,6 +2,7 @@
 
 namespace localizator3\MFilter;
 
+use MODX\Revolution\modResource;
 use MODX\Revolution\modTemplateVar;
 use MODX\Revolution\modTemplateVarResource;
 use localizator3\localizatorContent;
@@ -99,6 +100,25 @@ class LocalizedColumns
         $field = (string) ($config['field'] ?? $filterKey);
 
         return $field !== '' ? $field : $filterKey;
+    }
+
+    /**
+     * Ярлык адреса часто хранит исходную строку. Для списка нужен перевод той же записи.
+     */
+    public function translatedValue(string $filterKey, string $value, array $config): string
+    {
+        $lang = $this->languageKey();
+        if ($value === '' || $lang === '' || $this->source($config) === 'product' || $this->readsOriginal($lang, $config)) {
+            return $value;
+        }
+
+        $translated = match ($this->source($config)) {
+            'field' => $this->translateField($filterKey, $value, $lang, $config),
+            'option' => $this->translateOption($filterKey, $value, $lang, $config),
+            default => $this->translateTv($filterKey, $value, $lang, $config),
+        };
+
+        return $translated !== '' ? $translated : $value;
     }
 
     public function textColumn($query, string $filterKey, string $lang, array $config): ?string
@@ -277,5 +297,103 @@ class LocalizedColumns
             'pagetitle', 'longtitle', 'menutitle', 'seotitle', 'keywords',
             'introtext', 'description', 'content',
         ];
+    }
+
+    private function translateTv(string $filterKey, string $value, string $lang, array $config): string
+    {
+        $tvId = $this->tvId($this->fieldName($filterKey, $config));
+        if (!$tvId) {
+            return '';
+        }
+        $already = $this->modx->getObject(locTemplateVarResource::class, [
+            'tmplvarid' => $tvId,
+            'key' => $lang,
+            'value' => $value,
+        ]);
+        if ($already) {
+            return $value;
+        }
+        $originals = $this->modx->getCollection(modTemplateVarResource::class, [
+            'tmplvarid' => $tvId,
+            'value' => $value,
+        ]);
+        foreach ($originals as $original) {
+            $translated = $this->modx->getObject(locTemplateVarResource::class, [
+                'contentid' => $original->get('contentid'),
+                'tmplvarid' => $tvId,
+                'key' => $lang,
+            ]);
+            $text = $translated ? trim((string) $translated->get('value')) : '';
+            if ($text !== '') {
+                return $text;
+            }
+        }
+
+        return '';
+    }
+
+    private function translateField(string $filterKey, string $value, string $lang, array $config): string
+    {
+        $field = $this->fieldName($filterKey, $config);
+        if (!in_array($field, $this->resourceFields(), true)) {
+            return '';
+        }
+        $already = $this->modx->getObject(localizatorContent::class, [
+            'key' => $lang,
+            'active' => 1,
+            $field => $value,
+        ]);
+        if ($already) {
+            return $value;
+        }
+        $originals = $this->modx->getCollection(modResource::class, [$field => $value]);
+        foreach ($originals as $original) {
+            $translated = $this->modx->getObject(localizatorContent::class, [
+                'resource_id' => $original->get('id'),
+                'key' => $lang,
+                'active' => 1,
+            ]);
+            $text = $translated ? trim((string) $translated->get($field)) : '';
+            if ($text !== '') {
+                return $text;
+            }
+        }
+
+        return '';
+    }
+
+    private function translateOption(string $filterKey, string $value, string $lang, array $config): string
+    {
+        $class = (string) ($config['option_class'] ?? '');
+        if ($class === '' && $this->modx->services->has('ms3')) {
+            $class = 'MiniShop3\\Model\\msProductOption';
+        }
+        if ($class === '' || !class_exists($class)) {
+            return '';
+        }
+        $valueField = (string) ($config['option_value_field'] ?? 'value');
+        $already = $this->modx->getObject(locProductOption::class, [
+            'key' => $lang,
+            'value' => $value,
+        ]);
+        if ($already) {
+            return $value;
+        }
+        $originals = $this->modx->getCollection($class, [
+            (string) ($config['option_key_field'] ?? 'key') => $this->fieldName($filterKey, $config),
+            $valueField => $value,
+        ]);
+        foreach ($originals as $original) {
+            $translated = $this->modx->getObject(locProductOption::class, [
+                'product_option_id' => $original->get('id'),
+                'key' => $lang,
+            ]);
+            $text = $translated ? trim((string) $translated->get('value')) : '';
+            if ($text !== '') {
+                return $text;
+            }
+        }
+
+        return '';
     }
 }

@@ -75,6 +75,18 @@ check(
     FilterUrl::requestQuery(['q' => 'katalog/page--2/', 'utm' => '1'], 'q') === ['utm' => '1'],
     'q is removed from the query'
 );
+check(
+    FilterUrl::requestQuery(
+        ['q' => 'katalog/yacht_type--parusnaya-yahta/', 'yacht_type' => 'Парусная яхта', 'utm' => '1'],
+        'q',
+        'yacht_type--parusnaya-yahta/'
+    ) === ['utm' => '1'],
+    'a filter key already present in the tail is removed from the query'
+);
+check(
+    FilterUrl::suffixFilterKeys('yacht_type--parusnaya-yahta/page--2/') === ['yacht_type', 'page'],
+    'tail segments expose their filter keys'
+);
 
 if ($failed > 0) {
     fwrite(STDERR, "{$failed} failed\n");

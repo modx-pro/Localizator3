@@ -45,7 +45,8 @@ if ($keepFilterTail) {
     );
     $filterQuery = \localizator3\MFilter\FilterUrl::requestQuery(
         $_GET,
-        (string) $modx->getOption('request_param_alias', null, 'q')
+        (string) $modx->getOption('request_param_alias', null, 'q'),
+        $filterSuffix
     );
 }
 
