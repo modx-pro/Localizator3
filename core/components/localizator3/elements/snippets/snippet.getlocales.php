@@ -37,7 +37,7 @@ $scriptProperties['sortby'] = $sortby;
 $scriptProperties['sortdir'] = $sortdir;
 $locales = $pdoFetch->getCollection(\localizator3\localizatorLanguage::class, $where, $scriptProperties);
 
-$filterUrlFile = dirname(__DIR__, 2) . '/model/localizator3/mfilter/FilterUrl.php';
+$filterUrlFile = $modx->getOption('localizator3_core_path', null, $modx->getOption('core_path') . 'components/localizator3/') . 'model/localizator3/mfilter/FilterUrl.php';
 if (is_file($filterUrlFile)) {
     require_once $filterUrlFile;
 }
