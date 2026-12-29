@@ -92,6 +92,8 @@
 {'!getLanguageList' | snippet : ['outputMode' => 'dropdown', 'activeClass' => 'current']}
 ```
 
+Если `pageId` совпадает с открытым ресурсом, к ссылке дописывается хвост текущего адреса: путь после `base_url` и URI ресурса, затем query string без параметра `q`. Другой `pageId` хвост не получает.
+
 ---
 
 ### makeLocalizedUrl
@@ -106,6 +108,8 @@
 | language | string | No | Ключ языка (по умолчанию — текущий) |
 | scheme | int | No | -1: относительный, 0: полный, 1: http, 2: https |
 | fullUrl | bool | No | Полный URL с доменом |
+
+Хвост адреса фильтра сюда не дописывается. Его добавляют `getLanguageList` и `getLocalizedCanonical`, и только для текущего ресурса. Sitemap и ссылки карточек остаются без сегментов открытой страницы.
 
 Для главной страницы (`site_start`) путь не берётся из текущего `base_url`, иначе при языке `/en/` получается `/en/en/`. Полный URL использует схему запроса (`https`, если есть `HTTPS` или `X-Forwarded-Proto`), а не пустую настройку `server_protocol`. Схема хоста языка может быть только `http` или `https`. Иначе сниппет возвращает пустую строку, и `getLocalizedCanonical` не ставит такую ссылку. Относительный путь и тег MODX без схемы не отбрасываются.
 
@@ -156,6 +160,8 @@ Canonical и hreflang-ссылки для SEO. Выводит `<link rel="canoni
 ```fenom
 {'!getLocalizedCanonical' | snippet}
 ```
+
+Для текущего ресурса canonical и hreflang получают тот же хвост, что и переключатель языка. Для другого `id` хвост не добавляется.
 
 Вывод в `<head>`:
 
@@ -261,6 +267,7 @@ Canonical и hreflang-ссылки для SEO. Выводит `<link rel="canoni
 | `pdoToolsOnFenomInit` | Fenom-модификаторы |
 | `mseOnBeforeIndex` | Индексация для mSearch |
 | `mseOnGetWorkFields` | Расширение полей mSearch |
+| `OnMFilterInit` | Типы фильтра по переводам и префикс `base_url` в относительном адресе. Событие создаёт mFilter. Без его классов обработчик ничего не регистрирует |
 
 ---
 

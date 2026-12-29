@@ -10,7 +10,7 @@
 - [docs/customization.md]: OnBuildLocalizationTabs, getformconfig
 - [docs/integration-minishop3.md]: miniShop3
 - [docs/integration-msearch.md]: mSearch
-- [docs/integration-mfilter.md]: mFilter (свой тип фильтра по локализованным значениям)
+- [docs/integration-mfilter.md]: mFilter (типы фильтра и префикс языка встроены, лексикон остаётся у сайта)
 - [docs/roadmap.md]: План F1–F10 (+ F9-08 theme, F2-12/13 TV), сравнение с Babel/WPML/Drupal
 
 ## Requirements
@@ -21,7 +21,7 @@
 - [core/components/localizator3/model/localizator3/]: xPDO-модели (localizatorLanguage, localizatorContent, locTemplateVarResource, locOption, locProductOption)
 - [core/components/localizator3/processors/mgr/]: Процессоры (language/*, content/*, fields, lexicon/*)
 - [core/components/localizator3/elements/snippets/]: Сниппеты (getCurrentLanguage, getLocalizedResources, getLanguageList, getLocalizedField, makeLocalizedUrl, getLocalizedCanonical, getLocalizedSitemap)
-- [core/components/localizator3/elements/plugins/handlers/]: OnMODXInit, OnHandleRequest, OnPageNotFound, OnDocFormPrerender, OnDocFormSave, OnLoadWebDocument, OnEmptyTrash, OnTVFormPrerender, OnTVFormSave, mseOnBeforeIndex, mseOnGetWorkFields, pdoToolsOnFenomInit
+- [core/components/localizator3/elements/plugins/handlers/]: OnMODXInit, OnHandleRequest, OnPageNotFound, OnDocFormPrerender, OnDocFormSave, OnLoadWebDocument, OnEmptyTrash, OnTVFormPrerender, OnTVFormSave, OnMFilterInit, mseOnBeforeIndex, mseOnGetWorkFields, pdoToolsOnFenomInit
 - [vueManager/src/components/ContentGrid.vue]: Inline-форма локализации на ресурсе
 - [vueManager/src/components/LanguagesGrid.vue]: CRUD языков
 - [vueManager/src/composables/]: useConnector, useLexicon, useDataTable, useGridCrud, useConfirmAction, useContentForm (в ContentGrid / LanguagesGrid)

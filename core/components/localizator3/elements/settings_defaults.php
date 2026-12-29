@@ -35,6 +35,11 @@ return [
         'value' => 'language',
         'area' => 'localizator3_main',
     ],
+    'mfilter_lexicon' => [
+        'xtype' => 'textfield',
+        'value' => '',
+        'area' => 'localizator3_main',
+    ],
     'debug_log' => [
         'xtype' => 'combo-boolean',
         'value' => false,
