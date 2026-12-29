@@ -2,8 +2,19 @@
 
 class localizatorLexiconTranslateProcessor extends modProcessor
 {
+    public function checkPermissions()
+    {
+        return $this->modx->hasPermission('lexicons');
+    }
+
     public function process()
     {
+        // Массовый автоперевод создаёт/перезаписывает записи в modx_lexicon_entries,
+        // поэтому требует право на редактирование лексиконов независимо от
+        // localizator3_check_permissions (по умолчанию false).
+        if (!$this->modx->hasPermission('lexicons')) {
+            return $this->failure($this->modx->lexicon('access_denied'));
+        }
         $this->localizator = $this->modx->getService('localizator3', 'localizator', $this->modx->getOption('localizator3_core_path', null, $this->modx->getOption('core_path') . 'components/localizator3/') . 'model/localizator3/');
 
         // Получаем язык по умолчанию с fallback

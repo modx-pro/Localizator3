@@ -56,6 +56,10 @@ $_lang['localizator_lexicon_create'] = 'Tarjima qo\'shish';
 $_lang['localizator_lexicon_name'] = 'Nomi (kalit)';
 $_lang['localizator_lexicon_language'] = 'Til';
 $_lang['localizator_lexicon_value'] = 'Qiymat';
+$_lang['localizator3_lexicon_section_desc'] = 'Site lexicon keys (namespace localizator3, topic site). Values are resolved by the active language cultureKey.';
+$_lang['localizator3_lexicon_hint'] = 'Keys live in native MODX lexicons; file-based values can be overridden in the database.';
+$_lang['localizator3_lexicon_empty'] = 'No keys for this language yet.';
+$_lang['localizator3_lexicon_saved'] = 'Dictionary entry saved';
 
 $_lang['localizator_item_create'] = 'Yaratish';
 $_lang['localizator_item_update'] = 'O\'zgartirish';

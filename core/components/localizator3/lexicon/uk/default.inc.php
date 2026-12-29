@@ -56,6 +56,10 @@ $_lang['localizator_lexicon_create'] = 'Додати переклад';
 $_lang['localizator_lexicon_name'] = 'Ім\'я (ключ)';
 $_lang['localizator_lexicon_language'] = 'Мова';
 $_lang['localizator_lexicon_value'] = 'Значення';
+$_lang['localizator3_lexicon_section_desc'] = 'Site lexicon keys (namespace localizator3, topic site). Values are resolved by the active language cultureKey.';
+$_lang['localizator3_lexicon_hint'] = 'Keys live in native MODX lexicons; file-based values can be overridden in the database.';
+$_lang['localizator3_lexicon_empty'] = 'No keys for this language yet.';
+$_lang['localizator3_lexicon_saved'] = 'Dictionary entry saved';
 
 $_lang['localizator_item_create'] = 'Створити';
 $_lang['localizator_item_update'] = 'Змінити';

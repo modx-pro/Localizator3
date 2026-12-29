@@ -150,8 +150,10 @@
 | `mgr/content/getformconfig` | Конфигурация формы для Vue UI |
 | `mgr/content/translate` | Автоперевод |
 | `mgr/fields` | Поля формы (legacy) |
-| `mgr/lexicon/translate` | Перевод лексиконов |
-| `mgr/lexicon/getlanguages` | Список языков для лексикона |
+| `mgr/lexicon/translate` | Перевод записей `localizator3:site` на языки пакета |
+| `mgr/lexicon/getlanguages` | Список языков для вкладки «Словарь» |
+
+Вкладка «Словарь» использует штатные процессоры MODX через `MODx.config.connector_url`: `Workspace/Lexicon/GetList`, `Workspace/Lexicon/Create` и `Workspace/Lexicon/UpdateFromGrid` с `namespace = localizator3`, `topic = site`. Файловые ключи из `core/components/localizator3/lexicon/<cultureKey>/site.inc.php` отображаются вместе с переопределениями из БД; при переключении языка сервис грузит `$cultureKey . ':localizator3:site'`.
 
 ---
 
@@ -183,7 +185,9 @@
 | Экран | Компонент | Entry | Контейнер | Сборка |
 |-------|-----------|-------|-----------|--------|
 | Ресурс → вкладка «Локализация» | `ContentGrid.vue` | `content.js` | `#localizator3-content-app` | `vue-dist/content.min.js` |
-| Localizator3 → Языки | `LanguagesGrid.vue` | `languages.js` | `#localizator3-languages-app` | `vue-dist/languages.min.js` |
+| Localizator3 → «Локализации» / «Словарь» | `HomePanel.vue`, `LanguagesGrid.vue`, `LexiconGrid.vue` | `languages.js` | `#localizator3-languages-app` | `vue-dist/languages.min.js` |
+
+`HomePanel.vue` — две вкладки на странице пакета (`lazy`: вторая монтируется при открытии). «Словарь» показывает ключи `localizator3:site` для выбранного `cultureKey`, создаёт и редактирует записи через `Workspace/Lexicon/*` и запускает автоперевод через `mgr/lexicon/translate`.
 
 ### Поведение вкладки «Локализация»
 
@@ -213,7 +217,9 @@ vueManager/src/
 │   └── useContentForm.js             # Форма вкладки «Локализация»
 ├── components/
 │   ├── ContentGrid.vue               # Inline-форма Document/TV
+│   ├── HomePanel.vue                 # Вкладки «Локализации» / «Словарь»
 │   ├── LanguagesGrid.vue             # DataTable + Dialog
+│   ├── LexiconGrid.vue               # Ключи localizator3:site + автоперевод
 │   └── shared/
 │       ├── index.js
 │       ├── FormFieldRenderer.vue

@@ -46,7 +46,7 @@ Localizator3 использует модель **«один ресурс — N �
 |--------|---------------|----------------------------|
 | **Content Translation** | Отдельная версия контента на язык; Translate tab | Overview «что переведено» (у нас — compact status table) |
 | **Configuration Translation** | Лейблы полей, настройки | Локализация caption TV в форме (частично есть) |
-| **Interface Translation** | UI strings + community .po | UI для `mgr/lexicon/*` (процессор есть) |
+| **Interface Translation** | UI strings + community .po | Вкладка «Словарь»: `localizator3:site` + автоперевод |
 | **[TMGMT](https://www.drupal.org/project/tmgmt)** | Jobs, провайдеры, review workflow | Очередь переводов, статусы draft/review/published |
 
 ### Сводная матрица возможностей
@@ -158,7 +158,7 @@ Localizator3 использует модель **«один ресурс — N �
 | F5-02 | locOption / locProductOption | ✅ | — | WC attributes | Fenom + модели |
 | F5-03 | getLocalizedResources + msProducts | ✅ | — | — | Сниппет |
 | F5-04 | **msPayment / msDelivery** | ⬜ | P1 | WPML WC | name, description |
-| F5-05 | **mFilter facets** | ⬜ | P2 | — | locOption в фасетах |
+| F5-05 | **mFilter facets** | 🔶 | P2 | — | locOption в фасетах. Документирован кастомный тип фильтра `localizator` (TV, поля ресурса, опции MS3) — [integration-mfilter.md](./integration-mfilter.md) |
 | F5-06 | Локализация msCategory (если MS3) | ⬜ | P3 | WPML | caption/description категорий |
 
 ---
@@ -169,7 +169,7 @@ Localizator3 использует модель **«один ресурс — N �
 |----|------|--------|---|----------|----------|
 | F6-01 | mSearch индексация `{key}-{field}` | ✅ | — | — | `mseOnBeforeIndex` |
 | F6-02 | Динамический `fields` в mSearchForm | ✅ | — | — | Документировано в integration-msearch |
-| F6-03 | Переиндексация при save локализации | 🔶 | P2 | — | Требует save ресурса; hook OnSaveLocalization → mSearch |
+| F6-03 | Переиндексация при save локализации | ✅ | — | — | `OnSaveLocalization` вызывает `$msearch->index($resourceId)` при установленном mSearch |
 
 ---
 
@@ -178,7 +178,7 @@ Localizator3 использует модель **«один ресурс — N �
 | ID | Фича | Статус | P | Референс | Описание |
 |----|------|--------|---|----------|----------|
 | F7-01 | Fenom `locfield` | ✅ | — | — | pdoToolsOnFenomInit |
-| F7-02 | **UI перевода лексиконов MODX** | ⬜ | P3 | WPML String | Процессоры `mgr/lexicon/*` без Vue-страницы |
+| F7-02 | **Вкладка «Словарь» (лексикон MODX)** | ✅ | — | WPML String | Vue UI ключей `localizator3:site`: CRUD через `Workspace/Lexicon/*`, автоперевод через `mgr/lexicon/translate` |
 | F7-03 | **Chunk / template string translation** | ⬜ | P3 | Polylang | Список строк namespace → перевод |
 | F7-04 | **Media per language (TV image)** | ⬜ | P3 | WPML Media | Разные файлы в image-TV по key |
 | F7-05 | Community lexicon export (.po) | ⬜ | P3 | Drupal locale | Экспорт для Weblate (как у Babel) |
@@ -247,7 +247,7 @@ gantt
   F5-05 mFilter              :2027-04, 1M
   F8-01 XLIFF                :2027-04, 1M
   F3-05 Translation queue    :2027-05, 2M
-  F7-02 Lexicon UI           :2027-06, 1M
+  F7-02 Lexicon UI           :done, 2026-12-29, 1d
 ```
 
 ### 1.1.0-beta — «Manager theme + TV/RTE» (выпущен 2026-11-13)
@@ -330,7 +330,7 @@ F1-08 · F3-07 · F3-08 · F4-06 · F5-06 · F7-03 … F7-05 · F8-03 · F9-06 �
 | `getCurrentLanguage` (1.1.8) | ✅ key, cultureKey, name, http_host |
 | miniShop3 товары + опции | ✅ |
 | mSearch | ✅ |
-| Vue UI «Языки» | ✅ DataTable + Dialog |
+| Vue UI «Языки» + «Словарь» | ✅ вкладки на странице пакета: DataTable + Dialog, ключи `localizator3:site`, автоперевод |
 | Vue UI вкладка «Локализация» | ✅ inline Document/TV, toolbar |
 | ModxManagerTheme | ✅ forced `getActiveTheme('modx')` |
 | TV: типы + richtext + `localizator3_enabled` | ✅ |
@@ -380,7 +380,7 @@ F1-08 · F3-07 · F3-08 · F4-06 · F5-06 · F7-03 … F7-05 · F8-03 · F9-06 �
 3. После анализа конкурентов — секция «Референс», не обязательный scope.
 4. Версия из `_build/config.inc.php`.
 
-*Последнее обновление: 2026-12-02.*
+*Последнее обновление: 2026-12-29.*
 
 ---
 

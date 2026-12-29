@@ -69,6 +69,10 @@ $_lang['localizator_lexicon_create'] = 'Добавить перевод';
 $_lang['localizator_lexicon_name'] = 'Имя (ключ)';
 $_lang['localizator_lexicon_language'] = 'Язык';
 $_lang['localizator_lexicon_value'] = 'Значение';
+$_lang['localizator3_lexicon_section_desc'] = 'Ключи сайтового лексикона (пространство имён localizator3, топик site). Значения подставляются по cultureKey активного языка.';
+$_lang['localizator3_lexicon_hint'] = 'Ключи хранятся в родных лексиконах MODX; файловые значения можно переопределить в базе данных.';
+$_lang['localizator3_lexicon_empty'] = 'Для этого языка пока нет ключей.';
+$_lang['localizator3_lexicon_saved'] = 'Запись словаря сохранена';
 
 $_lang['localizator_item_create'] = 'Создать';
 $_lang['localizator_item_update'] = 'Изменить';
