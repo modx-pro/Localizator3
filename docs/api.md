@@ -306,8 +306,10 @@ Canonical и hreflang-ссылки для SEO. Выводит `<link rel="canoni
 | Action | Описание |
 |--------|----------|
 | `mgr/fields` | Конфигурация полей (legacy ExtJS) |
-| `mgr/lexicon/getlanguages` | Языки для переводчика лексиконов |
-| `mgr/lexicon/translate` | Перевод лексиконов |
+| `mgr/lexicon/getlanguages` | Языки для вкладки «Словарь» (`cultureKey` пакета) |
+| `mgr/lexicon/translate` | Автоперевод записей `localizator3:site` на остальные языки пакета |
+
+Вкладка «Словарь» работает с родными лексиконами MODX через стандартный коннектор `MODx.config.connector_url`: `Workspace/Lexicon/GetList`, `Workspace/Lexicon/Create`, `Workspace/Lexicon/UpdateFromGrid` с `namespace = localizator3`, `topic = site`. Требуется разрешение `lexicons`.
 
 ---
 

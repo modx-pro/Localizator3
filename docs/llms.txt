@@ -23,13 +23,15 @@
 - [core/components/localizator3/elements/snippets/]: Сниппеты (getCurrentLanguage, getLocalizedResources, getLanguageList, getLocalizedField, makeLocalizedUrl, getLocalizedCanonical, getLocalizedSitemap)
 - [core/components/localizator3/elements/plugins/handlers/]: OnMODXInit, OnHandleRequest, OnPageNotFound, OnDocFormPrerender, OnDocFormSave, OnLoadWebDocument, OnEmptyTrash, OnTVFormPrerender, OnTVFormSave, OnMFilterInit, mseOnBeforeIndex, mseOnGetWorkFields, pdoToolsOnFenomInit
 - [vueManager/src/components/ContentGrid.vue]: Inline-форма локализации на ресурсе
+- [vueManager/src/components/HomePanel.vue]: Вкладки «Локализации» / «Словарь»
 - [vueManager/src/components/LanguagesGrid.vue]: CRUD языков
+- [vueManager/src/components/LexiconGrid.vue]: Словарь localizator3:site (Workspace/Lexicon/* + mgr/lexicon/translate)
 - [vueManager/src/composables/]: useConnector, useLexicon, useDataTable, useGridCrud, useConfirmAction, useContentForm (в ContentGrid / LanguagesGrid)
 - [vueManager/src/app/createLocalizatorApp.js]: Bootstrap Vue UI
 - [vueManager/src/app/primevueTheme.js]: Always ModxManagerTheme (getActiveTheme('modx'); ignores vuetools.theme)
 - [vueManager/src/entries/content.js]: Entry вкладки ресурса
-- [vueManager/src/entries/languages.js]: Entry страницы «Языки»
-- [assets/components/localizator3/js/mgr/vue-dist/]: Lean bundles (~14KB)
+- [vueManager/src/entries/languages.js]: Entry страницы «Локализации» / «Словарь»
+- [assets/components/localizator3/js/mgr/vue-dist/]: Lean bundles (~14–27KB)
 - [_build/build.php]: Transport-пакет
 
 ## Key Concepts
@@ -52,6 +54,7 @@ OnBuildLocalizationTabs, OnBeforeFindLocalization, OnFindLocalization, OnFindLoc
 ## Vue UI
 - ContentGrid: dropdown activeLanguages, inline-форма Document/TV, Save/Translate
 - LanguagesGrid: DataTable, inline Dialog CRUD
+- LexiconGrid: ключи localizator3:site, создание/редактирование через Workspace/Lexicon/*, автоперевод через mgr/lexicon/translate
 - Theme: ModxManagerTheme only (primevueTheme.js); Save/Add severity success
 - VueTools Import Map, lean entries, BEM + .vueApp isolation
 - Richtext: MODX editor via MODx.loadRTE / Ace (TvRenderedInput)

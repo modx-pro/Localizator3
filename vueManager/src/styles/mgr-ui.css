@@ -92,6 +92,59 @@
   padding: 0.5rem 0 1rem;
 }
 
+/* Home page (вкладки «Локализации» / «Словарь») — MODX не даёт inner padding панели,
+   поэтому отступы задаём здесь, как на нативных страницах менеджера (16px). */
+.vueApp .home-panel {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 16px 16px 24px;
+}
+
+.vueApp .home-panel .languages-grid,
+.vueApp .home-panel .lexicon-grid {
+  padding: 0;
+}
+
+.vueApp .home-panel .p-tabpanels {
+  padding: 0;
+}
+
+.vueApp .home-panel .languages-grid__intro,
+.vueApp .home-panel .lexicon-grid__intro {
+  margin: 0 0 16px;
+}
+
+.vueApp .lexicon-grid__title {
+  margin: 0 0 4px;
+  color: var(--loc-text);
+  font: normal 20px/1.25 var(--loc-font);
+}
+
+.vueApp .home-panel .lexicon-grid .loc-section-bar {
+  margin: 0 0 12px;
+}
+
+.vueApp .lexicon-grid__toolbar {
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.vueApp .lexicon-grid__search {
+  flex: 0 0 14rem;
+  width: 14rem;
+}
+
+.vueApp .lexicon-grid__search .p-inputtext,
+.vueApp .lexicon-grid__language .p-select {
+  width: 100%;
+}
+
+.vueApp .lexicon-grid__language {
+  flex: 0 0 8rem;
+  width: 8rem;
+}
+
 /* Languages page only: paint #modx-content around mount; do not hide host panel on resource tab */
 #modx-content:has(#localizator3-languages-app) {
   background: #f1f1f1;
@@ -508,12 +561,15 @@
     flex: 1 1 auto;
   }
 
-  .vueApp .languages-grid__search {
+  .vueApp .languages-grid__search,
+  .vueApp .lexicon-grid__search,
+  .vueApp .lexicon-grid__language {
     flex: 1 1 auto;
     width: 100%;
   }
 
-  .vueApp .languages-grid__toolbar .p-button {
+  .vueApp .languages-grid__toolbar .p-button,
+  .vueApp .lexicon-grid__toolbar .p-button {
     width: 100%;
   }
 

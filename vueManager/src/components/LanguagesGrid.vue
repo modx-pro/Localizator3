@@ -258,19 +258,18 @@ function isActive(value) {
 }
 
 function loadLexicon() {
+  const next = {}
   if (typeof localizator !== 'undefined' && localizator.config?.lexicon) {
-    rawLexicon.value = { ...localizator.config.lexicon }
-    return
+    Object.assign(next, localizator.config.lexicon)
   }
-  if (typeof MODx !== 'undefined' && MODx.lexicon) {
-    const next = {}
-    for (const [key, value] of Object.entries(MODx.lexicon)) {
-      if (key.startsWith('localizator')) {
+  if (typeof MODx !== 'undefined' && MODx.lang) {
+    for (const [key, value] of Object.entries(MODx.lang)) {
+      if (key.startsWith('localizator') || key === 'last_modified') {
         next[key] = value
       }
     }
-    rawLexicon.value = next
   }
+  rawLexicon.value = next
 }
 
 function updateStatsFromList(list, total) {

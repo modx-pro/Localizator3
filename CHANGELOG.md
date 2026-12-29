@@ -8,7 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.3.0-beta] - 2026-12-29
+
 ### Added
+- mSearch auto-reindex on localization save: `OnSaveLocalization` calls `$msearch->index()` for the published, searchable resource when mSearch is installed (F6-03). Fixed `mseOnGetWorkFields` and `mseOnBeforeIndex` for the actual by-ref mSearch API.
+- The Dictionary tab is back in the Vue manager next to Localizations: a table of `localizator3:site` lexicon keys with search, `cultureKey` filter, pagination, create/edit through native `Workspace/Lexicon/*` processors and auto-translation through `mgr/lexicon/translate` (F7-02).
+- Documentation: integration-mfilter.md — step-by-step custom filter type for localized TV, resource fields and miniShop3 options, with caching, fallback and alias notes.
 - mFilter reads localized TV values, resource fields and product option values. `OnMFilterInit` registers the list type `localizator`, keeps `number` on the stock class unless `"localizator": true`, and takes `parents` / `ms3_categories` labels from the resource translation. Relative filter URLs get `base_url`. `localizator3_mfilter_lexicon` loads a lexicon topic for `@LEXICON` labels.
 
 ### Changed

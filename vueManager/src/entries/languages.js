@@ -1,5 +1,5 @@
 /**
- * Entry: страница «Языки» (LanguagesGrid).
+ * Entry: страница Localizator3 (вкладки «Локализации» и «Словарь»).
  * Vue-стек предоставляется VueTools через Import Map; здесь только регистрация
  * нужных PrimeVue-компонентов и монтирование корневого компонента.
  */
@@ -20,9 +20,15 @@ import {
   Tag,
   IconField,
   InputIcon,
+  Select,
+  Tabs,
+  TabList,
+  Tab,
+  TabPanels,
+  TabPanel,
 } from 'primevue'
 
-import LanguagesGrid from '../components/LanguagesGrid.vue'
+import HomePanel from '../components/HomePanel.vue'
 
 const components = {
   Toast,
@@ -37,11 +43,17 @@ const components = {
   Tag,
   IconField,
   InputIcon,
+  Select,
+  Tabs,
+  TabList,
+  Tab,
+  TabPanels,
+  TabPanel,
 }
 
 const container = document.getElementById('localizator3-languages-app')
 if (container) {
-  const app = createLocalizatorApp(LanguagesGrid, {}, { components })
+  const app = createLocalizatorApp(HomePanel, {}, { components })
   app.use(ConfirmationService)
   app.use(ToastService)
   app.mount(container)

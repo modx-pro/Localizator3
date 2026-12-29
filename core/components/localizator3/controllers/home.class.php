@@ -3,8 +3,8 @@
 /**
  * The home manager controller for localizator.
  *
- * Vue-UI (languages.min.js) — lean entry, Vue-стек даёт VueTools ≥1.1.2-pl
- * через Import Map. Без VueTools показывается lexicon-сообщение (ExtJS grid удалён).
+ * Vue-UI (languages.min.js) — вкладки «Локализации» и «Словарь»; Vue-стек даёт
+ * VueTools ≥1.1.2-pl через Import Map. Без VueTools показывается lexicon-сообщение.
  */
 
 require_once dirname(__DIR__) . '/Localizator3VueControllerTrait.php';
@@ -81,15 +81,22 @@ class Localizator3homeManagerController extends modExtraManagerController
             'localizator_language_updated', 'localizator_language_created', 'localizator_deleted',
             'localizator_enabled', 'localizator_disabled', 'localizator3_vuetools_required',
             'localizator3_unsaved_title', 'localizator3_unsaved_message',
-            'localizator3_save_and_switch', 'localizator3_discard_and_switch', 'localizator3_stay', 'localizator3_overview_title', 'localizator3_overview_filled', 'localizator3_overview_missing',
-'localizator3_duplicate_title', 'localizator3_duplicate_source', 'localizator3_duplicate_target',
-    'localizator3_duplicate_button', 'localizator3_duplicate_done', 'localizator_content_err_duplicate_params',
-    'localizator_content_err_save',
-'localizator3_batch_title', 'localizator3_batch_button', 'localizator3_batch_button_short',
-    'localizator3_batch_hint', 'localizator3_batch_result',
-'localizator3_seo_title_hint', 'localizator3_seo_description_hint', 'localizator3_seo_keywords_hint',
-'localizator3_cancel',
-'localizator3_duplicate_hint', 'localizator3_duplicate_target_hint', 'localizator3_duplicate_note',
+            'localizator3_save_and_switch', 'localizator3_discard_and_switch', 'localizator3_stay',
+            'localizator3_overview_title', 'localizator3_overview_filled', 'localizator3_overview_missing',
+            'localizator3_duplicate_title', 'localizator3_duplicate_source', 'localizator3_duplicate_target',
+            'localizator3_duplicate_button', 'localizator3_duplicate_done', 'localizator_content_err_duplicate_params',
+            'localizator_content_err_save',
+            'localizator3_batch_title', 'localizator3_batch_button', 'localizator3_batch_button_short',
+            'localizator3_batch_hint', 'localizator3_batch_result',
+            'localizator3_seo_title_hint', 'localizator3_seo_description_hint', 'localizator3_seo_keywords_hint',
+            'localizator3_cancel',
+            'localizator3_duplicate_hint', 'localizator3_duplicate_target_hint', 'localizator3_duplicate_note',
+            'localizator_lexicon', 'localizator_lexicon_create', 'localizator_lexicon_name',
+            'localizator_lexicon_language', 'localizator_lexicon_value',
+            'localizator_translate', 'localizator_translate_confirm', 'localizator_translate_processed',
+            'localizator3_lexicon_section_desc', 'localizator3_lexicon_hint',
+            'localizator3_lexicon_empty', 'localizator3_lexicon_saved',
+            'last_modified',
         );
         $lexicon = array();
         foreach ($lexiconKeys as $k) {
@@ -108,8 +115,12 @@ class Localizator3homeManagerController extends modExtraManagerController
         if ($vueLanguagesExists && $vueToolsOk) {
             $modAuth = $this->modx->user ? $this->modx->user->getUserToken('mgr') : '';
             $this->localizator->config['modAuth'] = $modAuth;
+            $this->localizator->config['canManageLexicon'] = (bool)$this->modx->hasPermission('lexicons');
             $this->addHtml('<script type="text/javascript">
-            localizator = { config: ' . json_encode($this->localizator->config) . ' };
+            localizator = { config: ' . json_encode(
+                $this->localizator->config,
+                JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+            ) . ' };
             localizator.config.connector_url = "' . $this->localizator->config['connectorUrl'] . '";
             </script>');
             // Component-scoped CSS entry; тема/PrimeIcons даёт VueTools (vuetools.css).
